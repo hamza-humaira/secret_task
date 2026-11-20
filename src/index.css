@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    image-rendering: pixelated;
+  }
+}
+
+/* Custom Pixel Art Borders & UI Utilities */
+.pixel-box {
+  background-color: #ffffff;
+  border: 4px solid #4A3B32;
+  box-shadow: 4px 4px 0px 0px #4A3B32;
+  position: relative;
+}
+
+.pixel-box-pink {
+  background-color: #FFF0F5;
+  border: 4px solid #4A3B32;
+  box-shadow: 4px 4px 0px 0px #4A3B32;
+}
+
+.pixel-box-lavender {
+  background-color: #F3E5F5;
+  border: 4px solid #4A3B32;
+  box-shadow: 4px 4px 0px 0px #4A3B32;
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border: 3px solid #4A3B32;
+  box-shadow: 3px 3px 0px 0px #4A3B32;
+  transition: all 0.1s ease;
+  user-select: none;
+  cursor: pointer;
+}
+
+.pixel-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px 0px #4A3B32;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px #4A3B32;
+}
+
+/* CRT Scanline Effect (optional for video player modal) */
+.crt-overlay::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 10;
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFDF7;
+  border-left: 2px solid #4A3B32;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #F8BBD0;
+  border: 2px solid #4A3B32;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F48FB1;
+}
