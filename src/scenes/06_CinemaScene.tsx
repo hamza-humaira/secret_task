@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useGame } from '../context/GameContext';
 import { VIDEOS_DATA, VideoSurprise } from '../data/videos';
 import { PixelButton } from '../components/PixelButton';
-import { ArrowLeft, Play, X, Film, Volume2, Sparkles } from 'lucide-react';
+import { ArrowLeft, Play, X, Film } from 'lucide-react';
 
 export const CinemaScene: React.FC = () => {
   const { goToScene } = useGame();

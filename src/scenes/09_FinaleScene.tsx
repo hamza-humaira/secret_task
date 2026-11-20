@@ -4,7 +4,7 @@ import confetti from 'canvas-confetti';
 import { useGame } from '../context/GameContext';
 import { CompanionCat } from '../components/CompanionCat';
 import { PixelButton } from '../components/PixelButton';
-import { Heart, Sparkles, RotateCcw } from 'lucide-react';
+import { Sparkles, RotateCcw } from 'lucide-react';
 
 export const FinaleScene: React.FC = () => {
   const { goToScene, boyfriendName, resetAll } = useGame();

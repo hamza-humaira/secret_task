@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useGame } from '../context/GameContext';
 import { PHOTOS_DATA, PolaroidPhoto } from '../data/photos';
 import { PixelButton } from '../components/PixelButton';
-import { ArrowLeft, X, Camera, Heart, Calendar, MapPin } from 'lucide-react';
+import { ArrowLeft, X, Camera, Calendar, MapPin } from 'lucide-react';
 
 export const GalleryScene: React.FC = () => {
   const { goToScene } = useGame();
