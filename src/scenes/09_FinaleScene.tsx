@@ -50,7 +50,7 @@ export const FinaleScene: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 w-screen h-screen overflow-hidden bg-black select-none">
+    <div className="fixed inset-0 w-screen h-[100dvh] overflow-hidden bg-black select-none">
       {/* FULL-SCREEN EDGE-TO-EDGE FINALE VIDEO */}
       <video
         ref={videoRef}
@@ -61,8 +61,8 @@ export const FinaleScene: React.FC = () => {
         className="absolute inset-0 w-full h-full object-cover"
       />
 
-      {/* MOVIE END-CREDITS SLIDING UP ON THE RIGHT SIDE — NO BACKGROUND, SEAMLESSLY PART OF THE VIDEO */}
-      <div className="pointer-events-none fixed top-0 bottom-0 right-5 sm:right-12 md:right-16 w-[84vw] sm:w-[44vw] max-w-md overflow-hidden z-20">
+      {/* MOVIE END-CREDITS SLIDING UP — Centered on narrow phones, right side on desktop, NO background */}
+      <div className="pointer-events-none fixed top-0 bottom-0 inset-x-4 sm:inset-x-auto sm:right-12 md:right-16 sm:w-[44vw] max-w-md mx-auto sm:mx-0 overflow-hidden z-20">
         <motion.div
           initial={{ y: '105vh' }}
           animate={{ y: '-120%' }}
@@ -71,13 +71,13 @@ export const FinaleScene: React.FC = () => {
             ease: 'linear',
             repeat: Infinity,
           }}
-          className="flex flex-col items-center text-center gap-9 py-10"
+          className="flex flex-col items-center text-center gap-7 sm:gap-9 py-10"
         >
           {FINALE_CREDITS.map((block, idx) => (
-            <div key={idx} className="flex flex-col items-center gap-2">
+            <div key={idx} className="flex flex-col items-center gap-1.5 sm:gap-2">
               {block.heading && (
                 <h3
-                  className="font-pixel text-[11px] sm:text-xs text-[#FFF59D] tracking-widest leading-relaxed"
+                  className="font-pixel text-[10px] sm:text-xs text-[#FFF59D] tracking-widest leading-relaxed"
                   style={{
                     textShadow:
                       '0 2px 8px rgba(0,0,0,0.95), 2px 2px 0px rgba(0,0,0,0.85)',
@@ -89,7 +89,7 @@ export const FinaleScene: React.FC = () => {
               {block.lines.map((line, lineIdx) => (
                 <p
                   key={lineIdx}
-                  className="font-retro text-2xl sm:text-3xl text-white leading-snug"
+                  className="font-retro text-xl sm:text-3xl text-white leading-snug"
                   style={{
                     textShadow:
                       '0 2px 8px rgba(0,0,0,0.95), 2px 2px 0px rgba(0,0,0,0.85)',
@@ -104,7 +104,7 @@ export const FinaleScene: React.FC = () => {
       </div>
 
       {/* SUBTLE FLOATING CONTROLS & RETURN TO HOME PAGE (BOTTOM-LEFT) */}
-      <div className="fixed bottom-4 left-4 z-30 flex flex-wrap items-center gap-2.5">
+      <div className="fixed bottom-3 left-3 right-3 sm:right-auto z-30 flex flex-wrap items-center gap-2">
         <PixelButton size="sm" variant="primary" onClick={() => goToScene('welcome')}>
           <span className="flex items-center gap-1.5">
             <Home className="w-3.5 h-3.5" />

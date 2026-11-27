@@ -75,7 +75,7 @@ export const LetterScene: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full pixel-box rounded-lg p-5 sm:p-8 relative"
+          className="w-full pixel-box rounded-lg p-4 sm:p-8 relative max-h-[72dvh] overflow-y-auto"
         >
           <div className="flex justify-between items-center border-b-2 border-[#4A3B32] pb-3 mb-4">
             <div>

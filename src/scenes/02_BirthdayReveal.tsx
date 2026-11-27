@@ -37,17 +37,17 @@ export const BirthdayReveal: React.FC = () => {
         initial={{ y: -18, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ type: 'spring', bounce: 0.45 }}
-        className="pixel-box-lavender p-6 sm:p-7 rounded-lg mb-6 w-full"
+        className="pixel-box-lavender p-4 sm:p-7 rounded-lg mb-4 sm:mb-6 w-full"
       >
-        <div className="flex justify-center items-center gap-2 mb-2">
+        <div className="flex justify-center items-center gap-2 mb-1.5 sm:mb-2">
           <Sparkles className="w-4 h-4 text-pastel-gold animate-spin" />
-          <span className="font-pixel text-[10px] sm:text-xs text-[#5D4037]">LEVEL UP! 🎈</span>
+          <span className="font-pixel text-[9px] sm:text-xs text-[#5D4037]">LEVEL UP! 🎈</span>
           <Sparkles className="w-4 h-4 text-pastel-gold animate-spin" />
         </div>
-        <h1 className="font-pixel text-lg sm:text-2xl text-[#372F2F] leading-snug mb-3">
+        <h1 className="font-pixel text-sm sm:text-2xl text-[#372F2F] leading-snug mb-2 sm:mb-3">
           HAPPY BIRTHDAY, {boyfriendName.toUpperCase()}! 🎉
         </h1>
-        <p className="font-retro text-xl sm:text-2xl text-[#6D4C41]">
+        <p className="font-retro text-lg sm:text-2xl text-[#6D4C41]">
           Today is all about you! Wishing you endless happiness, warmth, and love!
         </p>
       </motion.div>
@@ -56,8 +56,8 @@ export const BirthdayReveal: React.FC = () => {
       <CompanionCat
         message={`Hooray!! Happy Birthday ${boyfriendName}! Your cake is waiting for you!`}
         mood="celebrate"
-        size="lg"
-        className="mb-6"
+        size="md"
+        className="mb-4 sm:mb-6"
       />
 
       {/* Action to go to cake */}

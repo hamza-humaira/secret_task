@@ -134,20 +134,20 @@ export const GiftRoomScene: React.FC = () => {
   return (
     <div className="flex flex-col items-center justify-center w-full max-w-5xl mx-auto text-center px-2">
       {/* Compact Pastel Header */}
-      <div className="pixel-box-pink px-5 py-3 rounded-lg mb-5 w-full max-w-2xl flex flex-col sm:flex-row items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-pastel-gold" />
-          <h2 className="font-pixel text-xs sm:text-sm text-[#372F2F]">
+      <div className="pixel-box-pink px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-lg mb-3.5 sm:mb-5 w-full max-w-2xl flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-pastel-gold shrink-0" />
+          <h2 className="font-pixel text-[10px] sm:text-sm text-[#372F2F]">
             {boyfriendName.toUpperCase()}&apos;S SECRET GIFT ROOM 🎁
           </h2>
         </div>
-        <span className="font-pixel text-[9px] px-2.5 py-1 bg-white text-[#4A3B32] border-2 border-[#4A3B32] rounded">
+        <span className="font-pixel text-[8px] sm:text-[9px] px-2 py-0.5 sm:px-2.5 sm:py-1 bg-white text-[#4A3B32] border-2 border-[#4A3B32] rounded">
           OPENED: {openedCount} / 4
         </span>
       </div>
 
-      {/* ALL 4 GIFTS SIDE-BY-SIDE IN ONE ROW (no scrolling!) with Matching Retro Icons */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 w-full">
+      {/* ALL 4 GIFTS SIDE-BY-SIDE (2x2 on mobile phones, 4-in-a-row on desktop!) */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 w-full">
         {GIFTS_DATA.map((gift) => {
           const isOpened = openedGifts[gift.id];
           return (
@@ -156,20 +156,20 @@ export const GiftRoomScene: React.FC = () => {
               whileHover={{ y: -6, scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => handleOpenGift(gift.id, gift.targetScene)}
-              className="pixel-box cursor-pointer p-3.5 sm:p-4 flex flex-col items-center justify-between rounded-lg hover:bg-[#FFF0F5] transition-colors text-center group"
+              className="pixel-box cursor-pointer p-2.5 sm:p-4 flex flex-col items-center justify-between rounded-lg hover:bg-[#FFF0F5] transition-colors text-center group"
             >
               {/* Badge & Open Status */}
-              <div className="w-full flex justify-between items-center mb-2">
-                <span className="font-pixel text-[8px] px-1.5 py-0.5 bg-pastel-lavender border border-[#4A3B32] rounded text-[#4A3B32]">
+              <div className="w-full flex justify-between items-center mb-1 sm:mb-2">
+                <span className="font-pixel text-[7px] sm:text-[8px] px-1.5 py-0.5 bg-pastel-lavender border border-[#4A3B32] rounded text-[#4A3B32]">
                   #{gift.badge}
                 </span>
                 {isOpened ? (
-                  <span className="inline-flex items-center gap-1 text-[8px] font-pixel text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-500">
+                  <span className="inline-flex items-center gap-0.5 text-[7px] sm:text-[8px] font-pixel text-emerald-700 bg-emerald-100 px-1 sm:px-1.5 py-0.5 rounded border border-emerald-500">
                     <CheckCircle2 className="w-2.5 h-2.5" />
                     DONE
                   </span>
                 ) : (
-                  <span className="text-[8px] font-pixel text-pink-600 animate-pulse">
+                  <span className="text-[7px] sm:text-[8px] font-pixel text-pink-600 animate-pulse">
                     ★ NEW
                   </span>
                 )}
@@ -179,23 +179,23 @@ export const GiftRoomScene: React.FC = () => {
               <motion.div
                 animate={{ y: [0, -3, 0] }}
                 transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="my-2"
+                className="my-1 sm:my-2 scale-90 sm:scale-100"
               >
                 <GiftMatchingIcon giftId={gift.id} />
               </motion.div>
 
               {/* Title & Tagline */}
-              <div className="mt-1">
-                <h3 className="font-pixel text-[9px] sm:text-[10px] text-[#372F2F] leading-relaxed mb-1">
+              <div className="mt-0.5 sm:mt-1">
+                <h3 className="font-pixel text-[8px] sm:text-[10px] text-[#372F2F] leading-snug sm:leading-relaxed mb-1">
                   {gift.title}
                 </h3>
-                <p className="font-retro text-sm sm:text-base text-[#6D4C41] leading-tight">
+                <p className="font-retro text-xs sm:text-base text-[#6D4C41] leading-tight hidden sm:block">
                   {gift.tagline}
                 </p>
               </div>
 
               {/* Hover Prompt */}
-              <div className="mt-3 w-full py-1 bg-pastel-pink text-[#4A3B32] font-pixel text-[8px] border-2 border-[#4A3B32] rounded group-hover:bg-pastel-rose transition-colors">
+              <div className="mt-2 sm:mt-3 w-full py-1 bg-pastel-pink text-[#4A3B32] font-pixel text-[7px] sm:text-[8px] border-2 border-[#4A3B32] rounded group-hover:bg-pastel-rose transition-colors">
                 OPEN GIFT ➜
               </div>
             </motion.button>

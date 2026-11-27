@@ -78,7 +78,7 @@ export const GalleryScene: React.FC = () => {
               initial={{ scale: 0.88, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.88, opacity: 0 }}
-              className="relative w-full max-w-md pixel-box rounded-lg p-5 flex flex-col items-center"
+              className="relative w-full max-w-md pixel-box rounded-lg p-3.5 sm:p-5 flex flex-col items-center max-h-[90dvh] overflow-y-auto"
             >
               <button
                 onClick={() => setSelectedPhoto(null)}
@@ -91,7 +91,7 @@ export const GalleryScene: React.FC = () => {
                 <img
                   src={selectedPhoto.imageUrl}
                   alt={selectedPhoto.title}
-                  className="max-h-[52vh] max-w-full w-auto h-auto object-contain block"
+                  className="max-h-[45dvh] sm:max-h-[52vh] max-w-full w-auto h-auto object-contain block"
                 />
               </div>
 

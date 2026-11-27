@@ -128,9 +128,9 @@ export const RoamingCat: React.FC = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -4, scale: 0.9 }}
               transition={{ duration: 0.2 }}
-              className="mb-1.5 px-2.5 py-1.5 retro-speech rounded max-w-[175px] text-center"
+              className="mb-1.5 px-2 py-1 retro-speech rounded max-w-[135px] sm:max-w-[175px] text-center"
             >
-              <p className="font-retro text-base leading-tight text-[#372F2F]">
+              <p className="font-retro text-sm sm:text-base leading-tight text-[#372F2F]">
                 {thought}
               </p>
             </motion.div>
@@ -157,7 +157,7 @@ export const RoamingCat: React.FC = () => {
         }}
         className={`pointer-events-auto cursor-pointer focus:outline-none relative group shrink-0 ${getPeekEdgeOffset()}`}
       >
-        <PinkCatSprite mood={getMood()} className="w-16 h-16 sm:w-20 sm:h-20" />
+        <PinkCatSprite mood={getMood()} className="w-12 h-12 sm:w-20 sm:h-20" />
         <span className="absolute -top-2 right-0 text-xs text-[#F06292] opacity-0 group-hover:opacity-100 transition-opacity font-pixel">
           ♡
         </span>

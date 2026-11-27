@@ -100,7 +100,7 @@ export const CakeScene: React.FC = () => {
 
         <svg
           viewBox="0 0 220 185"
-          className="w-64 sm:w-80 h-auto drop-shadow-[4px_4px_0px_rgba(74,59,50,0.55)] relative z-10"
+          className="w-52 sm:w-80 h-auto drop-shadow-[4px_4px_0px_rgba(74,59,50,0.55)] relative z-10"
           style={{ imageRendering: 'pixelated' }}
         >
           {/* Pedestal Cake Stand */}
@@ -262,11 +262,17 @@ export const CakeScene: React.FC = () => {
           <div className="flex flex-wrap justify-center gap-2">
             <PixelButton
               variant="secondary"
+              className="touch-none select-none"
+              onContextMenu={(e) => e.preventDefault()}
               onMouseDown={() => setIsHoldingBlow(true)}
               onMouseUp={() => setIsHoldingBlow(false)}
               onMouseLeave={() => setIsHoldingBlow(false)}
-              onTouchStart={() => setIsHoldingBlow(true)}
+              onTouchStart={(e) => {
+                e.preventDefault();
+                setIsHoldingBlow(true);
+              }}
               onTouchEnd={() => setIsHoldingBlow(false)}
+              onTouchCancel={() => setIsHoldingBlow(false)}
             >
               <span className="flex items-center gap-2">
                 <Wind className="w-4 h-4 text-sky-500" />

@@ -11,7 +11,7 @@ const PixelCassetteSprite: React.FC<{ tapeColor: string; labelColor: string }> =
 }) => (
   <svg
     viewBox="0 0 80 54"
-    className="w-24 h-16 sm:w-28 sm:h-20 drop-shadow-[2px_2px_0px_#4A3B32]"
+    className="w-20 h-14 sm:w-28 sm:h-20 drop-shadow-[2px_2px_0px_#4A3B32]"
     style={{ imageRendering: 'pixelated' }}
   >
     {/* Cassette Outer Shell */}
@@ -124,7 +124,7 @@ export const CinemaScene: React.FC = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="relative w-full max-w-lg pixel-box rounded-lg p-5 flex flex-col items-center max-h-[92vh] overflow-y-auto"
+              className="relative w-full max-w-lg pixel-box rounded-lg p-3.5 sm:p-5 flex flex-col items-center max-h-[90dvh] overflow-y-auto"
             >
               <button
                 onClick={handleCloseTape}
@@ -137,13 +137,13 @@ export const CinemaScene: React.FC = () => {
                 <span className="font-pixel text-[9px] text-pink-600">
                   📼 {selectedVideo.tapeCode}
                 </span>
-                <h3 className="font-pixel text-xs text-[#372F2F] mt-1">
+                <h3 className="font-pixel text-[10px] sm:text-xs text-[#372F2F] mt-1">
                   {selectedVideo.title}
                 </h3>
               </div>
 
               {/* Adaptive CRT Video Frame — hugs every video's natural ratio without cropping */}
-              <div className="relative max-w-full bg-[#2B2129] border-4 border-[#4A3B32] rounded-lg overflow-hidden flex items-center justify-center crt-overlay my-2">
+              <div className="relative max-w-full bg-[#2B2129] border-4 border-[#4A3B32] rounded-lg overflow-hidden flex items-center justify-center crt-overlay my-1.5 sm:my-2">
                 {!videoError ? (
                   <video
                     src={selectedVideo.videoSrc}
@@ -151,7 +151,7 @@ export const CinemaScene: React.FC = () => {
                     autoPlay
                     playsInline
                     onError={() => setVideoError(true)}
-                    className="max-h-[56vh] max-w-full w-auto h-auto object-contain block"
+                    className="max-h-[48dvh] sm:max-h-[56vh] max-w-full w-auto h-auto object-contain block"
                   />
                 ) : (
                   <div className="p-6 text-center flex flex-col items-center gap-3 w-[240px]">

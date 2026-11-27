@@ -228,7 +228,7 @@ export const BouquetScene: React.FC = () => {
     <div
       onClick={handleMeadowClick}
       title="Click anywhere on the meadow to bloom more flowers!"
-      className="fixed inset-0 w-screen h-screen overflow-hidden select-none cursor-crosshair"
+      className="fixed inset-0 w-screen h-[100dvh] overflow-hidden select-none cursor-crosshair"
     >
       {/* 1. FULL-SCREEN GOLDEN-HOUR SUNSET SKY (Top 52%) */}
       <div
@@ -364,14 +364,14 @@ export const BouquetScene: React.FC = () => {
       ))}
 
       {/* 6. PINK CAT (HUMAIRA) POPPING UP & JUMPING WITH YOUR EXACT MESSAGE */}
-      <div className="absolute top-14 sm:top-12 left-1/2 -translate-x-1/2 z-[110] flex flex-col items-center w-[92%] max-w-lg pointer-events-none">
+      <div className="absolute top-16 sm:top-12 left-1/2 -translate-x-1/2 z-[110] flex flex-col items-center w-[90%] max-w-lg pointer-events-none">
         <motion.div
           initial={{ opacity: 0, y: 14, scale: 0.92 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.4, delay: 0.2 }}
-          className="retro-speech px-5 py-3.5 rounded-lg text-center relative mb-2"
+          className="retro-speech px-3.5 py-2.5 sm:px-5 sm:py-3.5 rounded-lg text-center relative mb-1.5 sm:mb-2"
         >
-          <p className="font-pixel text-[10px] sm:text-xs leading-relaxed text-[#372F2F]">
+          <p className="font-pixel text-[9px] sm:text-xs leading-relaxed text-[#372F2F]">
             &ldquo;A small Bouquet is not enough for you, my love.&rdquo;
           </p>
           {showSecondLine && (
@@ -379,7 +379,7 @@ export const BouquetScene: React.FC = () => {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="font-pixel text-[10px] sm:text-xs leading-relaxed text-rose-600 mt-2"
+              className="font-pixel text-[9px] sm:text-xs leading-relaxed text-rose-600 mt-1.5 sm:mt-2"
             >
               &ldquo;Here is a full garden and you deserve more&rdquo; ♡
             </motion.p>
@@ -392,7 +392,7 @@ export const BouquetScene: React.FC = () => {
         <motion.div
           initial={{ y: 50, opacity: 0, scale: 0.7 }}
           animate={{
-            y: [0, -20, 0, -11, 0],
+            y: [0, -18, 0, -10, 0],
             opacity: 1,
             scale: 1,
           }}
@@ -402,14 +402,14 @@ export const BouquetScene: React.FC = () => {
             scale: { duration: 0.3 },
           }}
         >
-          <PinkCatSprite mood="happy" className="w-24 h-24 sm:w-28 sm:h-28" />
+          <PinkCatSprite mood="happy" className="w-20 h-20 sm:w-28 sm:h-28" />
         </motion.div>
       </div>
 
       {/* 7. FLOATING TOP-LEFT BACK BUTTON & BOTTOM HINT */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="fixed top-4 left-4 z-[120]"
+        className="fixed top-3 left-3 sm:top-4 sm:left-4 z-[120]"
       >
         <PixelButton size="sm" variant="secondary" onClick={() => goToScene('gift_room')}>
           <span className="flex items-center gap-1.5">
@@ -419,10 +419,10 @@ export const BouquetScene: React.FC = () => {
         </PixelButton>
       </div>
 
-      <div className="fixed bottom-3 left-4 z-[120] px-3 py-1.5 bg-[#FFFDF7]/90 border-2 border-[#4A3B32] shadow-[2px_2px_0px_#4A3B32] rounded pointer-events-none">
-        <span className="font-retro text-base text-[#4A3B32] flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-          click anywhere on the meadow to bloom more flowers ({flowers.length})
+      <div className="fixed bottom-3 left-3 right-3 sm:right-auto z-[120] px-2.5 py-1 bg-[#FFFDF7]/90 border-2 border-[#4A3B32] shadow-[2px_2px_0px_#4A3B32] rounded pointer-events-none text-center sm:text-left">
+        <span className="font-retro text-sm sm:text-base text-[#4A3B32] inline-flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+          tap anywhere to bloom more flowers ({flowers.length})
         </span>
       </div>
     </div>

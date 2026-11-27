@@ -121,7 +121,7 @@ export const AudioController: React.FC = () => {
     <button
       onClick={toggleAudioMute}
       title={isAudioMuted ? 'Unmute cozy music' : 'Mute music'}
-      className="fixed top-4 right-4 z-50 px-3 py-2 bg-[#FFFDF7] border-[3px] border-[#4A3B32] shadow-[3px_3px_0px_0px_#4A3B32] hover:bg-pastel-pink active:translate-x-[1px] active:translate-y-[1px] rounded transition-all cursor-pointer flex items-center gap-1.5 font-pixel text-[9px]"
+      className="fixed top-3 right-3 sm:top-4 sm:right-4 z-50 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-[#FFFDF7] border-2 sm:border-[3px] border-[#4A3B32] shadow-[2px_2px_0px_0px_#4A3B32] sm:shadow-[3px_3px_0px_0px_#4A3B32] hover:bg-pastel-pink active:translate-x-[1px] active:translate-y-[1px] rounded transition-all cursor-pointer flex items-center gap-1.5 font-pixel text-[9px]"
     >
       {isAudioMuted ? (
         <>

@@ -21,35 +21,44 @@ const SKY_STYLES: Record<SkyMode, { bg: string; moon: boolean }> = {
 const FAIRY_COLORS = ['#FFD54F', '#F48FB1', '#B39DDB', '#81C784', '#FF8A65', '#FFF176'];
 
 // Cheeky Black Pixel Cat doing the viral "6... 7..." alternating hand-weighing meme once!
-const BlackCatSixSeven: React.FC<{ activeNumber: '6' | '7' }> = ({ activeNumber }) => (
+const BlackCatSixSeven: React.FC<{ activeNumber: '6' | '7'; compact?: boolean }> = ({
+  activeNumber,
+  compact = false,
+}) => (
   <div className="relative flex flex-col items-center pointer-events-none select-none">
     {/* Viral "6" / "7" Speech Bubble */}
     <motion.div
       key={activeNumber}
       initial={{ scale: 0.75, y: 4 }}
-      animate={{ scale: 1.08, y: 0 }}
+      animate={{ scale: 1.06, y: 0 }}
       transition={{ type: 'spring', stiffness: 400, damping: 14 }}
-      className="mb-1 px-3 py-1 bg-[#FFFDF7] border-[3px] border-[#4A3B32] shadow-[3px_3px_0px_#4A3B32] rounded-lg relative"
+      className={`mb-0.5 bg-[#FFFDF7] border-2 sm:border-[3px] border-[#4A3B32] shadow-[2px_2px_0px_#4A3B32] rounded-lg relative ${
+        compact ? 'px-2 py-0.5' : 'px-3 py-1'
+      }`}
     >
-      <span className="font-pixel text-sm sm:text-base text-[#1E1B2E]">
+      <span className={`font-pixel text-[#1E1B2E] ${compact ? 'text-[10px]' : 'text-sm sm:text-base'}`}>
         &ldquo;{activeNumber}&rdquo;
       </span>
-      <span className="ml-1.5 font-retro text-sm text-[#EC407A]">
+      <span className={`ml-1 font-retro text-[#EC407A] ${compact ? 'text-xs' : 'text-sm'}`}>
         {activeNumber === '6' ? '6...' : '7!!'}
       </span>
-      <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-0 h-0 border-x-[6px] border-x-transparent border-t-[7px] border-t-[#4A3B32]" />
-      <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-0 h-0 border-x-[4px] border-x-transparent border-t-[5px] border-t-[#FFFDF7]" />
+      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-x-[5px] border-x-transparent border-t-[6px] border-t-[#4A3B32]" />
+      <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0 border-x-[3px] border-x-transparent border-t-[4px] border-t-[#FFFDF7]" />
     </motion.div>
 
     {/* Black Cat Head + Alternating Up/Down Moving Paws */}
-    <div className="relative flex items-end justify-center w-32 h-20">
-      {/* LEFT PAW (moves UP on "6", DOWN on "7") */}
+    <div className={`relative flex items-end justify-center ${compact ? 'w-20 h-12' : 'w-32 h-20'}`}>
+      {/* LEFT PAW */}
       <motion.div
-        animate={{ y: activeNumber === '6' ? -14 : 4, rotate: activeNumber === '6' ? -10 : 8 }}
+        animate={{ y: activeNumber === '6' ? (compact ? -8 : -14) : 3, rotate: activeNumber === '6' ? -10 : 8 }}
         transition={{ type: 'spring', stiffness: 320, damping: 15 }}
-        className="absolute left-0 bottom-2 z-30"
+        className="absolute left-0 bottom-1 z-30"
       >
-        <svg viewBox="0 0 28 24" className="w-8 h-7 drop-shadow-[1px_2px_0px_rgba(0,0,0,0.45)]" style={{ imageRendering: 'pixelated' }}>
+        <svg
+          viewBox="0 0 28 24"
+          className={`${compact ? 'w-5 h-4' : 'w-8 h-7'} drop-shadow-[1px_2px_0px_rgba(0,0,0,0.45)]`}
+          style={{ imageRendering: 'pixelated' }}
+        >
           <rect x="4" y="10" width="18" height="10" rx="4" fill="#23202E" stroke="#121018" strokeWidth="2" />
           <circle cx="9" cy="14" r="1.8" fill="#F48FB1" />
           <circle cx="14" cy="13" r="1.8" fill="#F48FB1" />
@@ -58,22 +67,23 @@ const BlackCatSixSeven: React.FC<{ activeNumber: '6' | '7' }> = ({ activeNumber 
         </svg>
       </motion.div>
 
-      {/* BLACK CAT HEAD PEEPING OVER WINDOWSILL */}
-      <svg viewBox="0 0 64 52" className="w-20 h-16 z-20 drop-shadow-[2px_2px_0px_rgba(0,0,0,0.5)]" style={{ imageRendering: 'pixelated' }}>
+      {/* BLACK CAT HEAD */}
+      <svg
+        viewBox="0 0 64 52"
+        className={`${compact ? 'w-12 h-10' : 'w-20 h-16'} z-20 drop-shadow-[2px_2px_0px_rgba(0,0,0,0.5)]`}
+        style={{ imageRendering: 'pixelated' }}
+      >
         <polygon points="14,20 20,4 28,18" fill="#23202E" stroke="#121018" strokeWidth="2.5" />
         <polygon points="17,18 20,9 25,17" fill="#F48FB1" />
         <polygon points="36,18 44,4 50,20" fill="#23202E" stroke="#121018" strokeWidth="2.5" />
         <polygon points="39,17 44,9 47,18" fill="#F48FB1" />
-
         <rect x="13" y="16" width="38" height="28" rx="6" fill="#23202E" stroke="#121018" strokeWidth="2.5" />
-
         <rect x="20" y="24" width="7" height="7" rx="1.5" fill="#FFD54F" />
         <rect x="37" y="24" width="7" height="7" rx="1.5" fill="#FFD54F" />
         <rect x={activeNumber === '6' ? '21' : '24'} y="26" width="3" height="4" fill="#121018" />
         <rect x={activeNumber === '6' ? '38' : '41'} y="26" width="3" height="4" fill="#121018" />
         <rect x="21" y="25" width="1.5" height="1.5" fill="#FFFFFF" />
         <rect x="38" y="25" width="1.5" height="1.5" fill="#FFFFFF" />
-
         <polygon points="30.5,32 33.5,32 32,34" fill="#F48FB1" />
         <path
           d="M27.5 36 Q30 38.5 32 36 Q34 38.5 36.5 36"
@@ -82,20 +92,23 @@ const BlackCatSixSeven: React.FC<{ activeNumber: '6' | '7' }> = ({ activeNumber 
           strokeWidth="1.6"
           strokeLinecap="round"
         />
-
         <line x1="6" y1="30" x2="14" y2="31" stroke="#FFFDF7" strokeWidth="1.4" opacity="0.85" />
         <line x1="6" y1="35" x2="14" y2="34" stroke="#FFFDF7" strokeWidth="1.4" opacity="0.85" />
         <line x1="50" y1="31" x2="58" y2="30" stroke="#FFFDF7" strokeWidth="1.4" opacity="0.85" />
         <line x1="50" y1="34" x2="58" y2="35" stroke="#FFFDF7" strokeWidth="1.4" opacity="0.85" />
       </svg>
 
-      {/* RIGHT PAW (moves DOWN on "6", UP on "7") */}
+      {/* RIGHT PAW */}
       <motion.div
-        animate={{ y: activeNumber === '7' ? -14 : 4, rotate: activeNumber === '7' ? 10 : -8 }}
+        animate={{ y: activeNumber === '7' ? (compact ? -8 : -14) : 3, rotate: activeNumber === '7' ? 10 : -8 }}
         transition={{ type: 'spring', stiffness: 320, damping: 15 }}
-        className="absolute right-0 bottom-2 z-30"
+        className="absolute right-0 bottom-1 z-30"
       >
-        <svg viewBox="0 0 28 24" className="w-8 h-7 drop-shadow-[1px_2px_0px_rgba(0,0,0,0.45)]" style={{ imageRendering: 'pixelated' }}>
+        <svg
+          viewBox="0 0 28 24"
+          className={`${compact ? 'w-5 h-4' : 'w-8 h-7'} drop-shadow-[1px_2px_0px_rgba(0,0,0,0.45)]`}
+          style={{ imageRendering: 'pixelated' }}
+        >
           <rect x="6" y="10" width="18" height="10" rx="4" fill="#23202E" stroke="#121018" strokeWidth="2" />
           <circle cx="9" cy="14" r="1.8" fill="#F48FB1" />
           <circle cx="14" cy="13" r="1.8" fill="#F48FB1" />
@@ -113,7 +126,6 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
   const [lampOn, setLampOn] = useState(true);
   const [plantHearts, setPlantHearts] = useState<number[]>([]);
 
-  // Black cat "6" "7" meme state when clicking the right-corner window
   const [showBlackCat, setShowBlackCat] = useState(false);
   const [sixSevenBeat, setSixSevenBeat] = useState<'6' | '7'>('6');
   const beatTimerRef = useRef<number | null>(null);
@@ -131,11 +143,9 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
     const next = order[(order.indexOf(skyMode) + 1) % order.length];
     setSkyMode(next);
 
-    // Clear any previous timers so clicking again replays cleanly
     if (beatTimerRef.current) window.clearTimeout(beatTimerRef.current);
     if (hideCatTimerRef.current) window.clearTimeout(hideCatTimerRef.current);
 
-    // Pop out black cat saying "6", then "7" once, then disappear!
     setSixSevenBeat('6');
     setShowBlackCat(true);
 
@@ -157,7 +167,7 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   return (
-    <div className="min-h-screen w-full cozy-wallpaper relative overflow-x-hidden flex flex-col justify-between">
+    <div className="min-h-[100dvh] w-full cozy-wallpaper relative overflow-x-hidden flex flex-col justify-between">
       {/* Warm Retro Lamp Ambient Glow Overlay */}
       {lampOn && (
         <div
@@ -169,7 +179,7 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
         />
       )}
 
-      {/* Subtle Retro CRT Horizontal Scanline Texture across the Room */}
+      {/* Subtle Retro CRT Scanlines */}
       <div
         className="pointer-events-none fixed inset-0 z-0 opacity-[0.07]"
         style={{
@@ -182,10 +192,10 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
       <div
         onClick={() => setLightsOn((v) => !v)}
         title="Click fairy lights to toggle twinkle ✨"
-        className="fixed top-0 inset-x-0 z-10 h-12 flex items-start justify-around px-6 pointer-events-auto cursor-pointer select-none"
+        className="fixed top-0 inset-x-0 z-10 h-10 sm:h-12 flex items-start justify-around px-4 sm:px-6 pointer-events-auto cursor-pointer select-none"
       >
         <svg
-          className="absolute top-0 inset-x-0 w-full h-10 pointer-events-none"
+          className="absolute top-0 inset-x-0 w-full h-8 sm:h-10 pointer-events-none"
           preserveAspectRatio="none"
           viewBox="0 0 1200 40"
         >
@@ -197,14 +207,14 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
             opacity="0.7"
           />
         </svg>
-        {[...Array(14)].map((_, idx) => {
+        {[...Array(10)].map((_, idx) => {
           const color = FAIRY_COLORS[idx % FAIRY_COLORS.length];
           return (
             <motion.div
               key={idx}
               animate={lightsOn ? { opacity: [0.65, 1, 0.7], scale: [0.92, 1.15, 0.95] } : { opacity: 0.3 }}
               transition={{ duration: 1.6 + (idx % 4) * 0.35, repeat: Infinity }}
-              className="mt-3 sm:mt-4 w-3.5 h-4 rounded-b-full border-2 border-[#4A3B32]"
+              className="mt-2.5 sm:mt-4 w-3 h-3.5 sm:w-3.5 sm:h-4 rounded-b-full border-2 border-[#4A3B32]"
               style={{
                 backgroundColor: lightsOn ? color : '#D7CCC8',
                 boxShadow: lightsOn ? `0 0 12px ${color}` : 'none',
@@ -214,8 +224,8 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
         })}
       </div>
 
-      {/* Rich Retro 16-Bit Caramel Wooden Wainscoting & Dado Rail (behind content) */}
-      <div className="pointer-events-none fixed bottom-0 inset-x-0 h-20 z-0 bg-[#E4C2A0] border-t-4 border-[#4A3B32]">
+      {/* Rich Retro 16-Bit Caramel Wooden Wainscoting (behind content) */}
+      <div className="pointer-events-none fixed bottom-0 inset-x-0 h-14 sm:h-20 z-0 bg-[#E4C2A0] border-t-4 border-[#4A3B32]">
         <div className="w-full h-2 bg-[#F2D9BE] border-b-2 border-[#4A3B32]/50" />
         <div
           className="w-full h-full opacity-45"
@@ -226,7 +236,52 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
         />
       </div>
 
-      {/* Interactive Cozy Retro Pixel Room Props (clickable above empty page margins) */}
+      {/* MOBILE COMPACT INTERACTIVE WINDOW (top-left on phones so Mahdi can tap it too!) */}
+      <div className="lg:hidden fixed top-9 left-2.5 z-20 pointer-events-auto">
+        <button
+          onClick={handleWindowClick}
+          title="Tap window! 🐱"
+          className="cursor-pointer group relative block focus:outline-none active:scale-95 transition-transform"
+        >
+          <div className="w-20 h-16 p-1 bg-[#E8C39E] border-2 border-[#4A3B32] shadow-[3px_3px_0px_rgba(74,59,50,0.5)] relative">
+            <div
+              className="w-full h-full border border-[#4A3B32] relative overflow-hidden transition-all duration-500"
+              style={{ background: SKY_STYLES[skyMode].bg }}
+            >
+              <div className="absolute top-0 bottom-0 left-0 w-2 bg-[#F8BBD0]/90 border-r border-[#4A3B32] z-10" />
+              <div className="absolute top-0 bottom-0 right-0 w-2 bg-[#F8BBD0]/90 border-l border-[#4A3B32] z-10" />
+              <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-1 bg-[#FFF8EE] z-10" />
+              <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1 bg-[#FFF8EE] z-10" />
+              {SKY_STYLES[skyMode].moon ? (
+                <svg viewBox="0 0 36 36" className="absolute right-2 top-1 w-4 h-4">
+                  <path d="M21 5 A10 10 0 1 0 30 22 A8 8 0 1 1 21 5 Z" fill="#FFF9C4" />
+                </svg>
+              ) : (
+                <div className="absolute right-2.5 top-1.5 w-3.5 h-3.5 rounded-full bg-[#FFD54F]" />
+              )}
+            </div>
+
+            <AnimatePresence>
+              {showBlackCat && (
+                <motion.div
+                  initial={{ y: 24, opacity: 0, scale: 0.7 }}
+                  animate={{ y: 0, opacity: 1, scale: 1 }}
+                  exit={{ y: 24, opacity: 0, scale: 0.7 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+                  className="absolute -bottom-1 inset-x-0 flex justify-center z-30"
+                >
+                  <BlackCatSixSeven activeNumber={sixSevenBeat} compact />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          <span className="block mt-0.5 font-retro text-[11px] text-[#4A3B32] bg-[#FFF8EE]/90 border border-[#4A3B32] px-1 rounded leading-tight">
+            tap ✨
+          </span>
+        </button>
+      </div>
+
+      {/* DESKTOP Interactive Cozy Retro Pixel Room Props */}
       <div className="fixed inset-0 pointer-events-none z-20 overflow-hidden">
         {/* LEFT WALL: Retro Shelf with Clickable Lamp, Books, Rainbow Poster & Framed Pixel Heart */}
         <div className="hidden lg:flex flex-col items-start gap-5 absolute top-16 left-5">
@@ -276,7 +331,7 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
           </div>
         </div>
 
-        {/* RIGHT WALL: Interactive Cozy Pixel Window + Black Cat "6" "7" Peeping Out! */}
+        {/* RIGHT WALL (Desktop): Interactive Cozy Pixel Window + Black Cat "6" "7" Peeping Out */}
         <div className="hidden lg:block absolute top-16 right-6 z-20">
           <button
             onClick={handleWindowClick}
@@ -288,11 +343,8 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
                 className="w-full h-full border-2 border-[#4A3B32] relative overflow-hidden transition-all duration-500"
                 style={{ background: SKY_STYLES[skyMode].bg }}
               >
-                {/* Pastel Pink Side Curtains */}
                 <div className="absolute top-0 bottom-0 left-0 w-4 bg-[#F8BBD0]/90 border-r-2 border-[#4A3B32] z-10 rounded-br-xl" />
                 <div className="absolute top-0 bottom-0 right-0 w-4 bg-[#F8BBD0]/90 border-l-2 border-[#4A3B32] z-10 rounded-bl-xl" />
-
-                {/* Window Cross Panes */}
                 <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-1.5 bg-[#FFF8EE] border-x border-[#4A3B32]/60 z-10" />
                 <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1.5 bg-[#FFF8EE] border-y border-[#4A3B32]/60 z-10" />
 
@@ -317,7 +369,6 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
                 )}
               </div>
 
-              {/* BLACK CAT PEEPING OUT OF THE WINDOW SAYING "6" "7" WITH HANDS MOVING UP & DOWN! */}
               <AnimatePresence>
                 {showBlackCat && (
                   <motion.div
@@ -333,7 +384,6 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
               </AnimatePresence>
             </div>
 
-            {/* Hanging Pixel Ivy Vines */}
             <div className="absolute -top-2 -left-1.5 flex gap-1 pointer-events-none">
               <span className="w-3 h-3 bg-[#66BB6A] border border-[#4A3B32]" />
               <span className="w-2.5 h-2.5 bg-[#81C784] border border-[#4A3B32] mt-1" />
@@ -389,16 +439,16 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
         </div>
       </div>
 
-      {/* Active Scene Content */}
-      <main className="relative z-10 flex-1 flex items-center justify-center pt-10 pb-6 px-3 sm:px-6 pointer-events-none">
+      {/* Active Scene Content — spacious top padding on mobile so top lights & mini window never collide */}
+      <main className="relative z-10 flex-1 flex items-center justify-center pt-16 sm:pt-12 pb-6 px-3 sm:px-6 pointer-events-none">
         <div className="pointer-events-auto w-full flex justify-center">
           {children}
         </div>
       </main>
 
       {/* Cozy Footer */}
-      <footer className="relative z-10 w-full py-2 text-center border-t-2 border-[#4A3B32]/35 bg-[#FFF8EE]/88 backdrop-blur-[1px]">
-        <p className="font-retro text-base sm:text-lg text-[#4A3B32]">
+      <footer className="relative z-10 w-full py-2 px-3 text-center border-t-2 border-[#4A3B32]/35 bg-[#FFF8EE]/90">
+        <p className="font-retro text-sm sm:text-lg text-[#4A3B32]">
           Made with all my heart 💖 by Humaira for Mahdi • Happy Birthday!
         </p>
       </footer>
