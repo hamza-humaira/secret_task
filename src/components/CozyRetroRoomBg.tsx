@@ -236,12 +236,12 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
         />
       </div>
 
-      {/* MOBILE COMPACT INTERACTIVE WINDOW (top-left on phones so Mahdi can tap it too!) */}
-      <div className="lg:hidden fixed top-9 left-2.5 z-20 pointer-events-auto">
+      {/* MOBILE COMPACT INTERACTIVE WINDOW — sits in normal flow above content so it NEVER overlaps cards or buttons! */}
+      <div className="lg:hidden relative z-20 w-full flex justify-start px-3 pt-10 -mb-2 pointer-events-none">
         <button
           onClick={handleWindowClick}
           title="Tap window! 🐱"
-          className="cursor-pointer group relative block focus:outline-none active:scale-95 transition-transform"
+          className="pointer-events-auto cursor-pointer group relative block focus:outline-none active:scale-95 transition-transform"
         >
           <div className="w-20 h-16 p-1 bg-[#E8C39E] border-2 border-[#4A3B32] shadow-[3px_3px_0px_rgba(74,59,50,0.5)] relative">
             <div
@@ -439,8 +439,8 @@ export const CozyRetroRoomBg: React.FC<{ children: React.ReactNode }> = ({ child
         </div>
       </div>
 
-      {/* Active Scene Content — spacious top padding on mobile so top lights & mini window never collide */}
-      <main className="relative z-10 flex-1 flex items-center justify-center pt-16 sm:pt-12 pb-6 px-3 sm:px-6 pointer-events-none">
+      {/* Active Scene Content */}
+      <main className="relative z-10 flex-1 flex items-center justify-center pt-4 lg:pt-12 pb-6 px-3 sm:px-6 pointer-events-none">
         <div className="pointer-events-auto w-full flex justify-center">
           {children}
         </div>
