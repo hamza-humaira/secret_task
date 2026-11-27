@@ -23,6 +23,8 @@ interface GameContextType {
   setIsAudioPlaying: (playing: boolean) => void;
   isAudioMuted: boolean;
   toggleAudioMute: () => void;
+  isPlayingReel: boolean;
+  setIsPlayingReel: (playing: boolean) => void;
   boyfriendName: string;
   setBoyfriendName: (name: string) => void;
   cakeState: {
@@ -46,9 +48,10 @@ const STORAGE_KEY = 'secret_task_birthday_state_v1';
 
 export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [currentScene, setCurrentScene] = useState<SceneType>('welcome');
-  const [boyfriendName, setBoyfriendName] = useState<string>('Hamza');
+  const [boyfriendName, setBoyfriendName] = useState<string>('Mahdi');
   const [isAudioPlaying, setIsAudioPlaying] = useState<boolean>(false);
   const [isAudioMuted, setIsAudioMuted] = useState<boolean>(false);
+  const [isPlayingReel, setIsPlayingReel] = useState<boolean>(false);
 
   const [cakeState, setCakeState] = useState({
     isLit: false,
@@ -63,7 +66,6 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     gallery: false,
   });
 
-  // Load saved state on mount (optional convenience so page refreshes don't lose progress)
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -77,7 +79,6 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  // Save progress
   useEffect(() => {
     try {
       localStorage.setItem(
@@ -106,6 +107,10 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const goToScene = (scene: SceneType) => {
+    setIsPlayingReel(false);
+    if (scene === 'gift_room') {
+      setIsAudioPlaying(true);
+    }
     setCurrentScene(scene);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -122,10 +127,11 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       isBlown: false,
       isCut: false,
     });
+    setIsPlayingReel(false);
     setCurrentScene('welcome');
     try {
       localStorage.removeItem(STORAGE_KEY);
-    } catch (e) {
+    } catch {
       // ignore
     }
   };
@@ -142,6 +148,8 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setIsAudioPlaying,
         isAudioMuted,
         toggleAudioMute,
+        isPlayingReel,
+        setIsPlayingReel,
         boyfriendName,
         setBoyfriendName,
         cakeState,

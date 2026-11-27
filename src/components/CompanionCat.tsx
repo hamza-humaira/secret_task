@@ -3,134 +3,215 @@ import { motion } from 'framer-motion';
 
 interface CompanionCatProps {
   message?: string;
-  mood?: 'idle' | 'happy' | 'celebrate' | 'sleeping';
+  secondaryMessage?: string;
+  mood?: 'idle' | 'happy' | 'celebrate' | 'cozy' | 'peek';
+  size?: 'sm' | 'md' | 'lg';
   className?: string;
 }
 
+export const PinkCatSprite: React.FC<{
+  mood?: 'idle' | 'happy' | 'celebrate' | 'cozy' | 'peek';
+  className?: string;
+}> = ({ mood = 'idle', className = 'w-28 h-28' }) => {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      className={`${className} drop-shadow-[3px_3px_0px_#0D1526]`}
+      style={{ imageRendering: 'pixelated' }}
+    >
+      {/* Ground Shadow */}
+      {mood !== 'peek' && (
+        <ellipse cx="32" cy="59" rx="19" ry="3.5" fill="rgba(8,14,26,0.45)" />
+      )}
+
+      {/* Pink Tail */}
+      {mood !== 'peek' && (
+        <>
+          <path
+            d="M45 49 Q 56 44 53 33 Q 51 28 47 31"
+            fill="none"
+            stroke="#1E1B2E"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+          <path
+            d="M45 49 Q 56 44 53 33 Q 51 28 47 31"
+            fill="none"
+            stroke="#F9A8C9"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+        </>
+      )}
+
+      {/* Body */}
+      {mood !== 'peek' && (
+        <>
+          <rect
+            x="19"
+            y="34"
+            width="26"
+            height="22"
+            rx="5"
+            fill="#F9A8C9"
+            stroke="#1E1B2E"
+            strokeWidth="2.5"
+          />
+          {/* Soft Cream Belly */}
+          <rect x="24" y="40" width="16" height="14" rx="4" fill="#FFF0F5" />
+        </>
+      )}
+
+      {/* Head */}
+      <rect
+        x="14"
+        y="16"
+        width="36"
+        height="24"
+        rx="6"
+        fill="#F9A8C9"
+        stroke="#1E1B2E"
+        strokeWidth="2.5"
+      />
+
+      {/* Left Ear */}
+      <polygon points="15,18 21,5 28,17" fill="#F9A8C9" stroke="#1E1B2E" strokeWidth="2.5" />
+      <polygon points="18,16 21,9 25,16" fill="#F06292" />
+
+      {/* Right Ear */}
+      <polygon points="36,17 43,5 49,18" fill="#F9A8C9" stroke="#1E1B2E" strokeWidth="2.5" />
+      <polygon points="39,16 43,9 46,16" fill="#F06292" />
+
+      {/* Cute Tiny Pink/Gold Bow on Left Ear */}
+      {mood !== 'celebrate' && (
+        <g>
+          <polygon points="14,15 19,17 15,20" fill="#FFD54F" stroke="#1E1B2E" strokeWidth="1.2" />
+          <polygon points="22,14 19,17 23,19" fill="#FFD54F" stroke="#1E1B2E" strokeWidth="1.2" />
+          <circle cx="19" cy="17" r="1.8" fill="#F06292" stroke="#1E1B2E" strokeWidth="1" />
+        </g>
+      )}
+
+      {/* Party Hat (celebrating) */}
+      {mood === 'celebrate' && (
+        <g>
+          <polygon points="27,16 32,3 37,16" fill="#1028A8" stroke="#1E1B2E" strokeWidth="1.8" />
+          <line x1="29" y1="11" x2="35" y2="11" stroke="#FFD54F" strokeWidth="2" />
+          <circle cx="32" cy="3" r="2.3" fill="#FFD54F" stroke="#1E1B2E" strokeWidth="1" />
+        </g>
+      )}
+
+      {/* Eyes */}
+      {mood === 'cozy' ? (
+        <g stroke="#1E1B2E" strokeWidth="2.5" fill="none" strokeLinecap="round">
+          <path d="M21 27 L 28 27" />
+          <path d="M36 27 L 43 27" />
+        </g>
+      ) : mood === 'happy' || mood === 'celebrate' ? (
+        <g stroke="#1E1B2E" strokeWidth="2.4" fill="none" strokeLinecap="round">
+          <path d="M21 28 Q 24.5 23.5 28 28" />
+          <path d="M36 28 Q 39.5 23.5 43 28" />
+        </g>
+      ) : (
+        <g fill="#1E1B2E">
+          <rect x="22" y="24" width="4.5" height="5.5" rx="1.5" />
+          <rect x="37.5" y="24" width="4.5" height="5.5" rx="1.5" />
+          <rect x="22.8" y="24.8" width="2" height="2" fill="#FFFFFF" />
+          <rect x="38.3" y="24.8" width="2" height="2" fill="#FFFFFF" />
+        </g>
+      )}
+
+      {/* Rosy Cheeks */}
+      <ellipse cx="19" cy="31" rx="3" ry="2" fill="#F06292" opacity="0.65" />
+      <ellipse cx="45" cy="31" rx="3" ry="2" fill="#F06292" opacity="0.65" />
+
+      {/* Cute Triangle Nose & :3 Mouth */}
+      <polygon points="30.5,29 33.5,29 32,31.2" fill="#AD1457" />
+      <path
+        d="M28.5 32.5 Q 30.2 34.5 32 32.5 Q 33.8 34.5 35.5 32.5"
+        fill="none"
+        stroke="#1E1B2E"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+
+      {/* Whiskers */}
+      <line x1="9" y1="28" x2="15" y2="29" stroke="#1E1B2E" strokeWidth="1.6" />
+      <line x1="9" y1="32" x2="15" y2="31" stroke="#1E1B2E" strokeWidth="1.6" />
+      <line x1="49" y1="29" x2="55" y2="28" stroke="#1E1B2E" strokeWidth="1.6" />
+      <line x1="49" y1="31" x2="55" y2="32" stroke="#1E1B2E" strokeWidth="1.6" />
+
+      {/* Cozy Purple Mug (nod to reference image!) */}
+      {mood === 'cozy' && (
+        <g>
+          <rect x="27" y="40" width="11" height="10" rx="1.5" fill="#7E57C2" stroke="#1E1B2E" strokeWidth="1.8" />
+          <path d="M38 42 Q 42 42 42 45 Q 42 48 38 48" fill="none" stroke="#1E1B2E" strokeWidth="1.8" />
+          <rect x="28.5" y="41" width="8" height="2" fill="#311B92" />
+        </g>
+      )}
+
+      {/* Paws */}
+      {mood === 'peek' ? (
+        <>
+          <rect x="18" y="37" width="8" height="6" rx="3" fill="#FFF0F5" stroke="#1E1B2E" strokeWidth="2" />
+          <rect x="38" y="37" width="8" height="6" rx="3" fill="#FFF0F5" stroke="#1E1B2E" strokeWidth="2" />
+        </>
+      ) : (
+        <>
+          <rect x="20" y="52" width="8" height="5.5" rx="2.5" fill="#FFF0F5" stroke="#1E1B2E" strokeWidth="2" />
+          <rect x="36" y="52" width="8" height="5.5" rx="2.5" fill="#FFF0F5" stroke="#1E1B2E" strokeWidth="2" />
+        </>
+      )}
+    </svg>
+  );
+};
+
 export const CompanionCat: React.FC<CompanionCatProps> = ({
-  message = "Meow! Happy Birthday, Hamza!",
+  message,
+  secondaryMessage,
   mood = 'idle',
+  size = 'md',
   className = '',
 }) => {
+  const sizeClass = {
+    sm: 'w-20 h-20',
+    md: 'w-28 h-28',
+    lg: 'w-32 h-32',
+  }[size];
+
   return (
     <div className={`flex flex-col items-center select-none ${className}`}>
-      {/* Speech Bubble */}
+      {/* Retro Cream Speech Bubble */}
       {message && (
         <motion.div
           initial={{ opacity: 0, y: 10, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.3 }}
-          className="relative mb-3 max-w-xs sm:max-w-md px-4 py-3 bg-white border-4 border-[#4A3B32] shadow-[4px_4px_0px_0px_#4A3B32] rounded-lg"
+          className="relative mb-3 max-w-xs sm:max-w-md px-4 py-3 retro-speech rounded-[2px] text-center"
         >
-          <p className="font-pixel text-[11px] sm:text-xs leading-relaxed text-[#372F2F]">
+          <p className="font-pixel text-[10px] sm:text-xs leading-relaxed text-[#1E1B2E]">
             {message}
           </p>
-          {/* Speech bubble arrow pointer */}
+          {secondaryMessage && (
+            <p className="font-pixel text-[10px] sm:text-xs leading-relaxed text-[#D81B60] mt-2">
+              {secondaryMessage}
+            </p>
+          )}
           <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-0 h-0 border-x-8 border-x-transparent border-t-8 border-t-[#4A3B32]" />
-          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-x-6 border-x-transparent border-t-6 border-t-white" />
+          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-x-6 border-x-transparent border-t-6 border-t-[#FFFDF7]" />
         </motion.div>
       )}
 
-      {/* Pixel Cat Visual */}
+      {/* Pink Cat Visual */}
       <motion.div
         animate={
           mood === 'celebrate'
-            ? { y: [0, -8, 0], rotate: [-2, 2, -2] }
+            ? { y: [0, -10, 0], rotate: [-3, 3, -3] }
             : { y: [0, -4, 0] }
         }
-        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-        className="relative w-28 h-28 flex items-center justify-center"
+        transition={{ duration: mood === 'celebrate' ? 1.2 : 2.2, repeat: Infinity, ease: 'easeInOut' }}
+        className="relative flex items-center justify-center"
       >
-        {/* Pixel Cat Graphic (Cute SVG pixel art) */}
-        <svg
-          viewBox="0 0 64 64"
-          className="w-full h-full drop-shadow-[2px_2px_0px_#4A3B32]"
-          style={{ imageRendering: 'pixelated' }}
-        >
-          {/* Shadow */}
-          <ellipse cx="32" cy="58" rx="20" ry="4" fill="#E0D7D0" />
-
-          {/* Tail */}
-          <path
-            d="M44 48 Q 54 44 52 34 Q 50 30 46 32"
-            fill="none"
-            stroke="#4A3B32"
-            strokeWidth="5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M44 48 Q 54 44 52 34 Q 50 30 46 32"
-            fill="none"
-            stroke="#FFA726"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-
-          {/* Body */}
-          <rect x="20" y="32" width="24" height="24" rx="4" fill="#FFA726" stroke="#4A3B32" strokeWidth="2" />
-          {/* White Belly */}
-          <rect x="25" y="38" width="14" height="15" rx="3" fill="#FFF8E1" />
-
-          {/* Head */}
-          <rect x="16" y="16" width="32" height="22" rx="4" fill="#FFA726" stroke="#4A3B32" strokeWidth="2" />
-
-          {/* Left Ear */}
-          <polygon points="17,16 23,6 27,16" fill="#FFA726" stroke="#4A3B32" strokeWidth="2" />
-          <polygon points="19,15 23,9 25,15" fill="#FF8A80" />
-
-          {/* Right Ear */}
-          <polygon points="37,16 41,6 47,16" fill="#FFA726" stroke="#4A3B32" strokeWidth="2" />
-          <polygon points="39,15 41,9 45,15" fill="#FF8A80" />
-
-          {/* Party Hat (if celebrating) */}
-          {mood === 'celebrate' && (
-            <g>
-              <polygon points="28,16 32,4 36,16" fill="#FF4081" stroke="#4A3B32" strokeWidth="1.5" />
-              <circle cx="32" cy="4" r="2" fill="#FFEB3B" />
-              <line x1="30" y1="12" x2="34" y2="12" stroke="#FFEB3B" strokeWidth="1.5" />
-            </g>
-          )}
-
-          {/* Eyes */}
-          {mood === 'happy' || mood === 'celebrate' ? (
-            <g stroke="#4A3B32" strokeWidth="2" fill="none" strokeLinecap="round">
-              <path d="M23 26 Q 26 23 29 26" />
-              <path d="M35 26 Q 38 23 41 26" />
-            </g>
-          ) : (
-            <g fill="#4A3B32">
-              <rect x="24" y="24" width="4" height="5" rx="1" />
-              <rect x="36" y="24" width="4" height="5" rx="1" />
-              {/* Eye sparkle */}
-              <rect x="24" y="24" width="2" height="2" fill="#FFFFFF" />
-              <rect x="36" y="24" width="2" height="2" fill="#FFFFFF" />
-            </g>
-          )}
-
-          {/* Pink Cheeks */}
-          <circle cx="21" cy="30" r="2.5" fill="#FF8A80" opacity="0.8" />
-          <circle cx="43" cy="30" r="2.5" fill="#FF8A80" opacity="0.8" />
-
-          {/* Nose & Mouth */}
-          <polygon points="31,28 33,28 32,30" fill="#E91E63" />
-          <path
-            d="M30 31 Q 32 33 34 31"
-            fill="none"
-            stroke="#4A3B32"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-
-          {/* Whiskers */}
-          <line x1="12" y1="27" x2="18" y2="28" stroke="#4A3B32" strokeWidth="1.5" />
-          <line x1="12" y1="31" x2="18" y2="30" stroke="#4A3B32" strokeWidth="1.5" />
-          <line x1="46" y1="28" x2="52" y2="27" stroke="#4A3B32" strokeWidth="1.5" />
-          <line x1="46" y1="30" x2="52" y2="31" stroke="#4A3B32" strokeWidth="1.5" />
-
-          {/* Paws */}
-          <rect x="22" y="52" width="7" height="5" rx="2" fill="#FFF8E1" stroke="#4A3B32" strokeWidth="1.5" />
-          <rect x="35" y="52" width="7" height="5" rx="2" fill="#FFF8E1" stroke="#4A3B32" strokeWidth="1.5" />
-        </svg>
+        <PinkCatSprite mood={mood} className={sizeClass} />
       </motion.div>
     </div>
   );

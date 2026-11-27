@@ -1,95 +1,139 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import confetti from 'canvas-confetti';
 import { useGame } from '../context/GameContext';
-import { CompanionCat } from '../components/CompanionCat';
+import { FINALE_CREDITS, FINALE_VIDEO_SRC } from '../data/finale';
 import { PixelButton } from '../components/PixelButton';
-import { Sparkles, RotateCcw } from 'lucide-react';
+import { Home, Gift, Volume2, VolumeX, Play, Pause } from 'lucide-react';
 
 export const FinaleScene: React.FC = () => {
-  const { goToScene, boyfriendName, resetAll } = useGame();
+  const { goToScene, setIsPlayingReel } = useGame();
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isMuted, setIsMuted] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
+  // Pause BGM & hide roaming cat while the full-screen finale movie plays
   useEffect(() => {
-    // Grand celebration confetti burst
-    const end = Date.now() + 2.5 * 1000;
-    const colors = ['#F8BBD0', '#FFD54F', '#D1C4E9', '#FF8A80', '#E8F5E9'];
+    setIsPlayingReel(true);
 
-    (function frame() {
-      confetti({
-        particleCount: 3,
-        angle: 60,
-        spread: 55,
-        origin: { x: 0 },
-        colors: colors,
+    const videoEl = videoRef.current;
+    if (videoEl) {
+      videoEl.play().catch(() => {
+        // If browser blocks unmuted autoplay, fall back to muted autoplay so it always plays immediately
+        videoEl.muted = true;
+        setIsMuted(true);
+        videoEl.play().catch(() => {});
       });
-      confetti({
-        particleCount: 3,
-        angle: 120,
-        spread: 55,
-        origin: { x: 1 },
-        colors: colors,
-      });
+    }
 
-      if (Date.now() < end) {
-        requestAnimationFrame(frame);
-      }
-    })();
-  }, []);
+    return () => {
+      setIsPlayingReel(false);
+    };
+  }, [setIsPlayingReel]);
+
+  const toggleMute = () => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    videoEl.muted = !videoEl.muted;
+    setIsMuted(videoEl.muted);
+  };
+
+  const togglePlayPause = () => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    if (videoEl.paused) {
+      videoEl.play().catch(() => {});
+      setIsPaused(false);
+    } else {
+      videoEl.pause();
+      setIsPaused(true);
+    }
+  };
 
   return (
-    <div className="flex flex-col items-center max-w-2xl mx-auto text-center px-4">
-      {/* Decorative Hearts */}
-      <motion.div
-        animate={{ scale: [1, 1.15, 1] }}
-        transition={{ duration: 1.5, repeat: Infinity }}
-        className="mb-4 text-4xl"
-      >
-        💖✨💖
-      </motion.div>
-
-      {/* Finale Box */}
-      <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        className="pixel-box-pink p-6 sm:p-10 rounded-lg mb-8 w-full"
-      >
-        <div className="flex justify-center items-center gap-2 mb-2">
-          <Sparkles className="w-5 h-5 text-pastel-gold" />
-          <span className="font-pixel text-[11px] text-rose-600">QUEST COMPLETED</span>
-          <Sparkles className="w-5 h-5 text-pastel-gold" />
-        </div>
-
-        <h1 className="font-pixel text-lg sm:text-xl text-[#372F2F] leading-tight mb-4">
-          HAPPY BIRTHDAY, {boyfriendName.toUpperCase()}! 🎂
-        </h1>
-
-        <p className="font-retro text-2xl text-[#5D4037] leading-relaxed mb-4">
-          You have unlocked every memory, letter, and gift Humaira prepared for you.
-        </p>
-
-        <p className="font-body text-sm sm:text-base text-[#4A3B32] leading-relaxed bg-white/70 p-4 rounded border-2 border-dashed border-[#4A3B32]">
-          "No matter how many levels we beat or how fast time flies, having you by my side is my favorite part of life. Here is to another beautiful year of laughter, growth, and love."
-        </p>
-      </motion.div>
-
-      {/* Happy Cat with party hat */}
-      <CompanionCat
-        message={`Purrr! You are the best, ${boyfriendName}! Humaira loves you so very much!`}
-        mood="celebrate"
-        className="mb-8"
+    <div className="fixed inset-0 w-screen h-screen overflow-hidden bg-black select-none">
+      {/* FULL-SCREEN EDGE-TO-EDGE FINALE VIDEO */}
+      <video
+        ref={videoRef}
+        src={FINALE_VIDEO_SRC}
+        autoPlay
+        loop
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
       />
 
-      {/* Navigation Options */}
-      <div className="flex flex-wrap justify-center gap-4">
-        <PixelButton variant="primary" onClick={() => goToScene('gift_room')}>
-          REVISIT THE GIFT ROOM 🎁
-        </PixelButton>
-        <PixelButton variant="secondary" size="sm" onClick={resetAll}>
+      {/* MOVIE END-CREDITS SLIDING UP ON THE RIGHT SIDE — NO BACKGROUND, SEAMLESSLY PART OF THE VIDEO */}
+      <div className="pointer-events-none fixed top-0 bottom-0 right-5 sm:right-12 md:right-16 w-[84vw] sm:w-[44vw] max-w-md overflow-hidden z-20">
+        <motion.div
+          initial={{ y: '105vh' }}
+          animate={{ y: '-120%' }}
+          transition={{
+            duration: 30,
+            ease: 'linear',
+            repeat: Infinity,
+          }}
+          className="flex flex-col items-center text-center gap-9 py-10"
+        >
+          {FINALE_CREDITS.map((block, idx) => (
+            <div key={idx} className="flex flex-col items-center gap-2">
+              {block.heading && (
+                <h3
+                  className="font-pixel text-[11px] sm:text-xs text-[#FFF59D] tracking-widest leading-relaxed"
+                  style={{
+                    textShadow:
+                      '0 2px 8px rgba(0,0,0,0.95), 2px 2px 0px rgba(0,0,0,0.85)',
+                  }}
+                >
+                  {block.heading}
+                </h3>
+              )}
+              {block.lines.map((line, lineIdx) => (
+                <p
+                  key={lineIdx}
+                  className="font-retro text-2xl sm:text-3xl text-white leading-snug"
+                  style={{
+                    textShadow:
+                      '0 2px 8px rgba(0,0,0,0.95), 2px 2px 0px rgba(0,0,0,0.85)',
+                  }}
+                >
+                  {line || '\u00A0'}
+                </p>
+              ))}
+            </div>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* SUBTLE FLOATING CONTROLS & RETURN TO HOME PAGE (BOTTOM-LEFT) */}
+      <div className="fixed bottom-4 left-4 z-30 flex flex-wrap items-center gap-2.5">
+        <PixelButton size="sm" variant="primary" onClick={() => goToScene('welcome')}>
           <span className="flex items-center gap-1.5">
-            <RotateCcw className="w-3.5 h-3.5" />
-            REPLAY FROM START
+            <Home className="w-3.5 h-3.5" />
+            HOME PAGE
           </span>
         </PixelButton>
+
+        <PixelButton size="sm" variant="secondary" onClick={() => goToScene('gift_room')}>
+          <span className="flex items-center gap-1.5">
+            <Gift className="w-3.5 h-3.5" />
+            GIFT ROOM
+          </span>
+        </PixelButton>
+
+        <button
+          onClick={togglePlayPause}
+          title={isPaused ? 'Play video' : 'Pause video'}
+          className="p-2 bg-black/55 hover:bg-black/75 text-white border-2 border-white/70 rounded cursor-pointer transition-colors"
+        >
+          {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+        </button>
+
+        <button
+          onClick={toggleMute}
+          title={isMuted ? 'Unmute video' : 'Mute video'}
+          className="p-2 bg-black/55 hover:bg-black/75 text-white border-2 border-white/70 rounded cursor-pointer transition-colors"
+        >
+          {isMuted ? <VolumeX className="w-4 h-4 text-rose-300" /> : <Volume2 className="w-4 h-4 text-emerald-300" />}
+        </button>
       </div>
     </div>
   );

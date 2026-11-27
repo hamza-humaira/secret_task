@@ -1,82 +1,119 @@
 import React, { useEffect, useRef } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { useGame } from '../context/GameContext';
+import { getSharedAudioContext } from '../utils/audio';
+
+// Accurate 3/4 time "Happy Birthday" melody in C major: [frequencyHz, durationSec]
+const MELODY: Array<[number, number]> = [
+  [392.0, 0.34], [392.0, 0.22], [440.0, 0.56], [392.0, 0.56], [523.25, 0.56], [493.88, 1.02],
+  [392.0, 0.34], [392.0, 0.22], [440.0, 0.56], [392.0, 0.56], [587.33, 0.56], [523.25, 1.02],
+  [392.0, 0.34], [392.0, 0.22], [783.99, 0.56], [659.25, 0.56], [523.25, 0.56], [493.88, 0.56], [440.0, 0.96],
+  [698.46, 0.34], [698.46, 0.22], [659.25, 0.56], [523.25, 0.56], [587.33, 0.56], [523.25, 1.15],
+  [0, 0.7],
+];
+
+function createMusicBoxBuffer(ctx: AudioContext): AudioBuffer {
+  const sampleRate = ctx.sampleRate;
+  const totalSec = MELODY.reduce((acc, [, dur]) => acc + dur, 0);
+  const totalSamples = Math.ceil(totalSec * sampleRate);
+  const buffer = ctx.createBuffer(1, totalSamples, sampleRate);
+  const channel = buffer.getChannelData(0);
+
+  let offsetSec = 0;
+
+  for (const [freq, dur] of MELODY) {
+    if (freq > 0) {
+      const startSample = Math.floor(offsetSec * sampleRate);
+      const noteLenSec = dur * 0.94;
+      const noteSamples = Math.min(Math.floor(noteLenSec * sampleRate), totalSamples - startSample);
+
+      for (let i = 0; i < noteSamples; i++) {
+        const t = i / sampleRate;
+        const attack = Math.min(1, t / 0.012);
+        const decay = Math.exp(-3.4 * t);
+        const release = i > noteSamples - 400 ? (noteSamples - i) / 400 : 1;
+        const env = attack * decay * release;
+
+        const wave =
+          Math.sin(2 * Math.PI * freq * t) * 0.78 +
+          Math.sin(2 * Math.PI * freq * 2 * t) * 0.16 +
+          Math.sin(2 * Math.PI * freq * 3 * t) * 0.04;
+
+        channel[startSample + i] += wave * env * 0.26;
+      }
+    }
+    offsetSec += dur;
+  }
+
+  return buffer;
+}
 
 export const AudioController: React.FC = () => {
-  const { isAudioPlaying, isAudioMuted, toggleAudioMute } = useGame();
-  const synthIntervalRef = useRef<number | null>(null);
-  const audioCtxRef = useRef<AudioContext | null>(null);
+  const { isAudioPlaying, isAudioMuted, toggleAudioMute, isPlayingReel } = useGame();
+  const bufferRef = useRef<AudioBuffer | null>(null);
+  const sourceRef = useRef<AudioBufferSourceNode | null>(null);
 
-  // Play a soft, cozy chiptune birthday melody on loop using Web Audio API
   useEffect(() => {
-    if (!isAudioPlaying || isAudioMuted) {
-      if (synthIntervalRef.current) {
-        window.clearInterval(synthIntervalRef.current);
-        synthIntervalRef.current = null;
+    const shouldPlay = isAudioPlaying && !isAudioMuted && !isPlayingReel;
+
+    if (!shouldPlay) {
+      if (sourceRef.current) {
+        try {
+          sourceRef.current.stop();
+          sourceRef.current.disconnect();
+        } catch {
+          // ignore
+        }
+        sourceRef.current = null;
       }
       return;
     }
 
+    const ctx = getSharedAudioContext();
+    if (!ctx) return;
+
     try {
-      if (!audioCtxRef.current || audioCtxRef.current.state === 'closed') {
-        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        audioCtxRef.current = new AudioCtx();
-      }
-      if (audioCtxRef.current.state === 'suspended') {
-        audioCtxRef.current.resume();
+      if (!bufferRef.current) {
+        bufferRef.current = createMusicBoxBuffer(ctx);
       }
 
-      // Cozy nostalgic melody notes (frequencies in Hz)
-      const notes = [
-        261.63, 261.63, 293.66, 261.63, 349.23, 329.63, // Happy birthday to you...
-        261.63, 261.63, 293.66, 261.63, 392.00, 349.23,
-        261.63, 261.63, 523.25, 440.00, 349.23, 329.63, 293.66,
-        466.16, 466.16, 440.00, 349.23, 392.00, 349.23,
-      ];
-      const durations = [
-        300, 300, 600, 600, 600, 1000,
-        300, 300, 600, 600, 600, 1000,
-        300, 300, 600, 600, 600, 600, 1000,
-        300, 300, 600, 600, 600, 1200,
-      ];
+      if (sourceRef.current) {
+        try {
+          sourceRef.current.stop();
+          sourceRef.current.disconnect();
+        } catch {
+          // ignore
+        }
+      }
 
-      let noteIndex = 0;
+      const source = ctx.createBufferSource();
+      source.buffer = bufferRef.current;
+      source.loop = true;
 
-      const playNextNote = () => {
-        if (!audioCtxRef.current || audioCtxRef.current.state !== 'running') return;
-        const ctx = audioCtxRef.current;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+      const masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(0.85, ctx.currentTime);
 
-        // 8-bit soft triangle wave
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(notes[noteIndex], ctx.currentTime);
+      source.connect(masterGain);
+      masterGain.connect(ctx.destination);
+      source.start(0);
 
-        const dur = (durations[noteIndex] || 500) / 1000;
-        gain.gain.setValueAtTime(0.04, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start();
-        osc.stop(ctx.currentTime + dur);
-
-        noteIndex = (noteIndex + 1) % notes.length;
-      };
-
-      synthIntervalRef.current = window.setInterval(playNextNote, 520);
+      sourceRef.current = source;
     } catch {
-      // AudioContext not supported
+      // ignore
     }
 
     return () => {
-      if (synthIntervalRef.current) {
-        window.clearInterval(synthIntervalRef.current);
-        synthIntervalRef.current = null;
+      if (sourceRef.current) {
+        try {
+          sourceRef.current.stop();
+          sourceRef.current.disconnect();
+        } catch {
+          // ignore
+        }
+        sourceRef.current = null;
       }
     };
-  }, [isAudioPlaying, isAudioMuted]);
+  }, [isAudioPlaying, isAudioMuted, isPlayingReel]);
 
   if (!isAudioPlaying) return null;
 
@@ -84,16 +121,16 @@ export const AudioController: React.FC = () => {
     <button
       onClick={toggleAudioMute}
       title={isAudioMuted ? 'Unmute cozy music' : 'Mute music'}
-      className="fixed top-4 right-4 z-50 p-2.5 bg-white border-2 border-[#4A3B32] shadow-[2px_2px_0px_0px_#4A3B32] hover:bg-pastel-pink active:translate-x-[1px] active:translate-y-[1px] rounded transition-all cursor-pointer flex items-center gap-1.5 font-pixel text-[10px]"
+      className="fixed top-4 right-4 z-50 px-3 py-2 bg-[#FFFDF7] border-[3px] border-[#4A3B32] shadow-[3px_3px_0px_0px_#4A3B32] hover:bg-pastel-pink active:translate-x-[1px] active:translate-y-[1px] rounded transition-all cursor-pointer flex items-center gap-1.5 font-pixel text-[9px]"
     >
       {isAudioMuted ? (
         <>
-          <VolumeX className="w-4 h-4 text-rose-500" />
+          <VolumeX className="w-3.5 h-3.5 text-rose-500" />
           <span className="hidden sm:inline text-rose-500">MUTED</span>
         </>
       ) : (
         <>
-          <Volume2 className="w-4 h-4 text-emerald-600 animate-pulse" />
+          <Volume2 className="w-3.5 h-3.5 text-emerald-600 animate-pulse" />
           <span className="hidden sm:inline text-emerald-700">MUSIC ON</span>
         </>
       )}

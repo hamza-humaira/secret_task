@@ -1,4 +1,5 @@
 import React from 'react';
+import { playClickSound } from '../utils/audio';
 
 interface PixelButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'accent' | 'mint' | 'danger';
@@ -23,29 +24,10 @@ export const PixelButton: React.FC<PixelButtonProps> = ({
   }[variant];
 
   const sizeStyles = {
-    sm: 'text-[10px] px-3 py-2 border-2',
-    md: 'text-xs px-4 py-3 border-[3px]',
-    lg: 'text-sm px-6 py-4 border-4',
+    sm: 'text-[9px] sm:text-[10px] px-3 py-2 border-2',
+    md: 'text-[10px] sm:text-xs px-4 py-2.5 border-[3px]',
+    lg: 'text-xs sm:text-sm px-6 py-3.5 border-4',
   }[size];
-
-  const playClickSound = () => {
-    try {
-      const audioCtx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(440, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
-      gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.08);
-    } catch {
-      // AudioContext unavailable or blocked
-    }
-  };
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     playClickSound();

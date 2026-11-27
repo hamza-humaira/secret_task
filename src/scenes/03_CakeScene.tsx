@@ -1,13 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { useGame } from '../context/GameContext';
 import { CompanionCat } from '../components/CompanionCat';
 import { PixelButton } from '../components/PixelButton';
-import { Sparkles, Flame, Wind, Gift } from 'lucide-react';
+import { Sparkles, Wind, Gift } from 'lucide-react';
+
+const CANDLE_X = [74, 92, 110, 128, 146];
+const CANDLE_COLORS = ['#F8BBD0', '#FFE082', '#D1C4E9', '#C8E6C9', '#FFAB91'];
 
 export const CakeScene: React.FC = () => {
-  const { goToScene, cakeState, setCakeState } = useGame();
+  const { goToScene, cakeState, setCakeState, boyfriendName } = useGame();
   const [blowingProgress, setBlowingProgress] = useState(0);
   const [isHoldingBlow, setIsHoldingBlow] = useState(false);
 
@@ -18,25 +21,24 @@ export const CakeScene: React.FC = () => {
   const handleBlowOut = () => {
     setCakeState((prev) => ({ ...prev, isBlown: true }));
     confetti({
-      particleCount: 80,
-      spread: 70,
+      particleCount: 85,
+      spread: 75,
       origin: { y: 0.5 },
-      colors: ['#FFF9C4', '#FFD54F', '#FFFDF7'],
+      colors: ['#FFF9C4', '#FFD54F', '#F8BBD0', '#D1C4E9'],
     });
   };
 
   const handleCutCake = () => {
     setCakeState((prev) => ({ ...prev, isCut: true }));
     confetti({
-      particleCount: 100,
-      spread: 90,
-      origin: { y: 0.6 },
-      colors: ['#F8BBD0', '#FF8A80', '#D1C4E9'],
+      particleCount: 110,
+      spread: 95,
+      origin: { y: 0.55 },
+      colors: ['#F8BBD0', '#F48FB1', '#FFD54F', '#C8E6C9'],
     });
   };
 
-  // Blow progress timer
-  React.useEffect(() => {
+  useEffect(() => {
     let interval: number;
     if (isHoldingBlow && cakeState.isLit && !cakeState.isBlown) {
       interval = window.setInterval(() => {
@@ -48,7 +50,7 @@ export const CakeScene: React.FC = () => {
           }
           return prev + 10;
         });
-      }, 100);
+      }, 95);
     } else {
       setBlowingProgress(0);
     }
@@ -56,120 +58,197 @@ export const CakeScene: React.FC = () => {
   }, [isHoldingBlow, cakeState.isLit, cakeState.isBlown]);
 
   const catDialog = !cakeState.isLit
-    ? 'First, let us strike a match and light up the birthday candles! 🕯️'
+    ? `Light the candles first, ${boyfriendName}! 🕯️`
     : !cakeState.isBlown
-    ? 'Close your eyes, make a secret birthday wish, and blow out the candles!'
+    ? 'Close your eyes, make a birthday wish, and blow them out~ 💨'
     : !cakeState.isCut
-    ? 'Your wish has been cast! Now let us slice the delicious cake! 🍰'
-    : 'Yum! That looks so sweet. Ready to explore your secret gift room?';
+    ? 'Yay! Wish made! Now slice the cake, my love! 🍰'
+    : 'So sweet!! Ready to step into your secret gift room? 🎁';
 
   return (
-    <div className="flex flex-col items-center max-w-xl mx-auto text-center px-4">
-      {/* Header */}
-      <div className="pixel-box p-4 rounded-lg mb-6 w-full max-w-md bg-white">
-        <h2 className="font-pixel text-sm sm:text-base text-[#372F2F] mb-1">
+    <div className="flex flex-col items-center max-w-2xl mx-auto text-center px-2 w-full">
+      {/* Compact Pastel Header */}
+      <div className="pixel-box px-5 py-2.5 rounded-lg mb-3 flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+        <h2 className="font-pixel text-xs sm:text-sm text-[#372F2F]">
           THE BIRTHDAY CAKE 🎂
         </h2>
-        <p className="font-retro text-lg text-[#6D4C41]">
+        <span className="font-retro text-lg text-[#6D4C41]">
           {!cakeState.isLit
-            ? 'Step 1: Light the candles'
+            ? '• Step 1: Light the 5 candles'
             : !cakeState.isBlown
-            ? 'Step 2: Make a wish and blow!'
+            ? '• Step 2: Make a wish & blow!'
             : !cakeState.isCut
-            ? 'Step 3: Cut the cake'
-            : 'Celebration Complete!'}
-        </p>
+            ? '• Step 3: Cut a slice!'
+            : '• Ready for gifts! ♡'}
+        </span>
       </div>
 
-      {/* Pixel Cake Graphic */}
-      <div className="relative my-4 flex flex-col items-center select-none">
-        {/* Floating candles flames */}
-        <div className="flex justify-center gap-6 mb-1">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="flex flex-col items-center">
-              {cakeState.isLit && !cakeState.isBlown && (
-                <motion.div
-                  animate={{ scale: [1, 1.2, 0.9, 1.1], y: [0, -2, 0] }}
-                  transition={{ repeat: Infinity, duration: 0.5 + i * 0.1 }}
-                  className="text-amber-500 mb-0.5"
-                >
-                  <Flame className="w-6 h-6 fill-amber-400 stroke-amber-600 drop-shadow-[0_0_6px_#FFD54F]" />
-                </motion.div>
-              )}
-              {cakeState.isBlown && (
-                <motion.div
-                  initial={{ opacity: 0.8, y: 0 }}
-                  animate={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 1.2 }}
-                  className="font-pixel text-[9px] text-gray-400"
-                >
-                  💨
-                </motion.div>
-              )}
-              {/* Candle Stick */}
-              <div className="w-3 h-8 bg-gradient-to-r from-pink-300 via-rose-200 to-pink-300 border-2 border-[#4A3B32] rounded-t-sm" />
-            </div>
+      {/* Detailed Multi-Tier Pastel Retro Pixel Cake */}
+      <div className="relative flex items-center justify-center my-1">
+        {/* Warm Candlelight Glow */}
+        {cakeState.isLit && !cakeState.isBlown && (
+          <motion.div
+            animate={{ opacity: [0.45, 0.8, 0.55], scale: [0.96, 1.05, 0.98] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute -top-5 w-64 h-40 rounded-full blur-2xl"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(255,213,79,0.55) 0%, rgba(248,187,208,0.3) 55%, transparent 75%)',
+            }}
+          />
+        )}
+
+        <svg
+          viewBox="0 0 220 185"
+          className="w-64 sm:w-80 h-auto drop-shadow-[4px_4px_0px_rgba(74,59,50,0.55)] relative z-10"
+          style={{ imageRendering: 'pixelated' }}
+        >
+          {/* Pedestal Cake Stand */}
+          <rect x="86" y="160" width="48" height="10" fill="#F3E5AB" stroke="#4A3B32" strokeWidth="3" />
+          <rect x="64" y="168" width="92" height="10" rx="2" fill="#FFFDF7" stroke="#4A3B32" strokeWidth="3" />
+          <rect x="24" y="148" width="172" height="13" rx="3" fill="#FFFDF7" stroke="#4A3B32" strokeWidth="3" />
+          <rect x="30" y="152" width="160" height="4" fill="#FCE7EC" />
+
+          {/* Bottom Tier — Vanilla Cream & Berry Sponge */}
+          <rect x="38" y="100" width="144" height="50" fill="#FFF9C4" stroke="#4A3B32" strokeWidth="3" />
+          <rect x="40" y="122" width="140" height="8" fill="#F8BBD0" />
+          <rect x="40" y="130" width="140" height="4" fill="#F48FB1" />
+          {/* Lavender Frosting Drips */}
+          <path
+            d="M38 100 H182 V112 H170 V118 H158 V110 H144 V116 H130 V109 H114 V117 H100 V110 H84 V118 H70 V110 H54 V116 H38 Z"
+            fill="#E1D5F5"
+            stroke="#4A3B32"
+            strokeWidth="2.5"
+          />
+          {/* Piped Icing Pearls & Sprinkles */}
+          {[50, 66, 82, 98, 114, 130, 146, 162, 172].map((x) => (
+            <circle key={x} cx={x} cy="145" r="3.5" fill="#F8BBD0" stroke="#4A3B32" strokeWidth="1.5" />
           ))}
-        </div>
+          <rect x="52" y="136" width="5" height="2.5" fill="#FFD54F" />
+          <rect x="92" y="136" width="5" height="2.5" fill="#A5D6A7" />
+          <rect x="134" y="135" width="5" height="2.5" fill="#90CAF9" />
+          <rect x="160" y="137" width="5" height="2.5" fill="#F48FB1" />
 
-        {/* Pixel Cake Tier */}
-        <div className="w-56 sm:w-64 bg-[#FFF9C4] border-4 border-[#4A3B32] shadow-[4px_4px_0px_0px_#4A3B32] rounded-lg p-3 flex flex-col items-center relative overflow-hidden">
-          {/* Strawberry frosting dripping */}
-          <div className="w-full flex justify-between px-2 -mt-3 mb-2">
-            {[...Array(6)].map((_, i) => (
-              <div
-                key={i}
-                className="w-5 h-5 bg-[#F8BBD0] border-b-2 border-x-2 border-[#4A3B32] rounded-b-full shadow-sm"
+          {/* Top Tier — Sakura Pink Frosted Tier */}
+          <rect x="60" y="56" width="100" height="44" fill="#FCE7EC" stroke="#4A3B32" strokeWidth="3" />
+          <rect x="62" y="78" width="96" height="6" fill="#F48FB1" />
+          {/* Cream Icing Drips */}
+          <path
+            d="M60 56 H160 V67 H150 V73 H138 V66 H124 V72 H112 V65 H98 V73 H84 V66 H72 V71 H60 Z"
+            fill="#FFFDF7"
+            stroke="#4A3B32"
+            strokeWidth="2.5"
+          />
+          {/* Cute Pixel Hearts on Top Tier */}
+          <text x="74" y="94" fontSize="10" fill="#EC407A">♥</text>
+          <text x="106" y="94" fontSize="10" fill="#FFD54F">★</text>
+          <text x="138" y="94" fontSize="10" fill="#EC407A">♥</text>
+
+          {/* Glossy Pixel Cherries */}
+          {[68, 152].map((cx) => (
+            <g key={cx}>
+              <circle cx={cx} cy="52" r="5" fill="#EF5350" stroke="#4A3B32" strokeWidth="2" />
+              <rect x={cx - 2} y="49" width="2" height="2" fill="#FFFFFF" />
+            </g>
+          ))}
+
+          {/* 5 Striped Pixel Candles */}
+          {CANDLE_X.map((cx, i) => (
+            <g key={cx}>
+              <rect
+                x={cx - 4}
+                y="30"
+                width="8"
+                height="26"
+                fill={CANDLE_COLORS[i]}
+                stroke="#4A3B32"
+                strokeWidth="2"
               />
-            ))}
-          </div>
+              <rect x={cx - 3} y="36" width="6" height="3" fill="#FFFFFF" opacity="0.75" />
+              <rect x={cx - 3} y="45" width="6" height="3" fill="#FFFFFF" opacity="0.75" />
+              <rect x={cx - 1} y="25" width="2" height="5" fill="#4A3B32" />
 
-          {/* Cake Middle & Berries */}
-          <div className="flex justify-center gap-4 my-1">
-            <span className="text-xl">🍓</span>
-            <span className="text-xl">💖</span>
-            <span className="text-xl">🍓</span>
-          </div>
+              {/* Animated Multi-Layer Pixel Flame */}
+              {cakeState.isLit && !cakeState.isBlown && (
+                <motion.g
+                  animate={{ y: [0, -2, 0.5, -1.5, 0], scaleY: [1, 1.12, 0.94, 1.08, 1] }}
+                  transition={{ duration: 0.45 + i * 0.08, repeat: Infinity }}
+                  style={{ originX: `${cx}px`, originY: '25px' }}
+                >
+                  <polygon
+                    points={`${cx},7 ${cx - 6},19 ${cx - 3},25 ${cx + 3},25 ${cx + 6},19`}
+                    fill="#FF9800"
+                    stroke="#4A3B32"
+                    strokeWidth="1.5"
+                  />
+                  <polygon
+                    points={`${cx},12 ${cx - 3.5},20 ${cx},24 ${cx + 3.5},20`}
+                    fill="#FFEB3B"
+                  />
+                  <rect x={cx - 1.5} y="19" width="3" height="3" fill="#FFFFFF" />
+                </motion.g>
+              )}
 
+              {/* Pixel Smoke Wisps when Blown Out */}
+              {cakeState.isBlown && (
+                <motion.g
+                  initial={{ opacity: 0.85, y: 0 }}
+                  animate={{ opacity: 0, y: -22 }}
+                  transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.15 }}
+                >
+                  <rect x={cx - 2} y="16" width="4" height="4" fill="#B0BEC5" opacity="0.75" />
+                  <rect x={cx} y="10" width="3" height="3" fill="#CFD8DC" opacity="0.6" />
+                </motion.g>
+              )}
+            </g>
+          ))}
+
+          {/* Cut Slice Reveal */}
           {cakeState.isCut && (
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              className="absolute inset-0 bg-[#FCE7EC]/90 flex items-center justify-center border-2 border-dashed border-[#4A3B32]"
+            <motion.g
+              initial={{ x: 0, opacity: 0 }}
+              animate={{ x: 10, opacity: 1 }}
+              transition={{ type: 'spring', bounce: 0.4 }}
             >
-              <span className="font-pixel text-xs text-[#4A3B32]">
-                🍰 SLICE ENJOYED!
-              </span>
-            </motion.div>
+              <polygon
+                points="110,102 152,102 152,148 110,148"
+                fill="#4A3B32"
+                opacity="0.25"
+              />
+              <rect x="116" y="108" width="60" height="36" fill="#FFFDF7" stroke="#4A3B32" strokeWidth="3" />
+              <rect x="118" y="118" width="56" height="7" fill="#F8BBD0" />
+              <rect x="118" y="129" width="56" height="6" fill="#F48FB1" />
+              <text x="124" y="116" fontSize="7" fill="#4A3B32" fontFamily="monospace" fontWeight="bold">
+                YUM! 🍰
+              </text>
+            </motion.g>
           )}
-
-          {/* Plate */}
-          <div className="w-64 sm:w-72 h-4 bg-white border-4 border-[#4A3B32] rounded-full -mb-4 mt-2" />
-        </div>
+        </svg>
       </div>
 
       {/* Blowing Progress Bar */}
       {isHoldingBlow && (
-        <div className="w-64 max-w-full my-3">
-          <div className="w-full bg-gray-200 border-2 border-[#4A3B32] h-4 rounded">
+        <div className="w-60 max-w-full my-1.5">
+          <div className="w-full bg-white border-2 border-[#4A3B32] h-4 p-0.5 rounded">
             <div
-              className="bg-sky-400 h-full transition-all duration-100"
+              className="bg-pastel-rose h-full transition-all duration-75"
               style={{ width: `${blowingProgress}%` }}
             />
           </div>
-          <p className="font-pixel text-[9px] text-sky-600 mt-1">HOLDING TO BLOW... 💨</p>
+          <p className="font-pixel text-[9px] text-rose-500 mt-1">BLOWING... 💨</p>
         </div>
       )}
 
-      {/* Cat Companion helper */}
+      {/* Pink Cat Helper */}
       <CompanionCat
         message={catDialog}
         mood={cakeState.isCut ? 'celebrate' : 'happy'}
-        className="my-5"
+        size="sm"
+        className="my-2"
       />
 
       {/* Action Controls */}
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="flex flex-wrap justify-center gap-3 mt-1">
         {!cakeState.isLit && (
           <PixelButton variant="accent" onClick={handleLightCandles}>
             <span className="flex items-center gap-2">
@@ -180,11 +259,12 @@ export const CakeScene: React.FC = () => {
         )}
 
         {cakeState.isLit && !cakeState.isBlown && (
-          <div className="flex flex-col sm:flex-row gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
             <PixelButton
               variant="secondary"
               onMouseDown={() => setIsHoldingBlow(true)}
               onMouseUp={() => setIsHoldingBlow(false)}
+              onMouseLeave={() => setIsHoldingBlow(false)}
               onTouchStart={() => setIsHoldingBlow(true)}
               onTouchEnd={() => setIsHoldingBlow(false)}
             >
@@ -201,16 +281,14 @@ export const CakeScene: React.FC = () => {
 
         {cakeState.isBlown && !cakeState.isCut && (
           <PixelButton variant="primary" onClick={handleCutCake}>
-            <span className="flex items-center gap-2">
-              SLICE THE CAKE 🍰
-            </span>
+            <span>SLICE THE CAKE 🍰</span>
           </PixelButton>
         )}
 
         {cakeState.isCut && (
           <PixelButton size="lg" variant="mint" onClick={() => goToScene('gift_room')}>
             <span className="flex items-center gap-2">
-              <Gift className="w-5 h-5 text-emerald-800" />
+              <Gift className="w-4 h-4 text-emerald-800" />
               ENTER THE GIFT ROOM 🎁
             </span>
           </PixelButton>

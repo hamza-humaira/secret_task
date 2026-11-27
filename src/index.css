@@ -6,59 +6,65 @@
   * {
     image-rendering: pixelated;
   }
+
+  body {
+    background-color: #F7DFD8;
+    color: #372F2F;
+  }
 }
 
-/* Custom Pixel Art Borders & UI Utilities */
+/* Warm Pastel Pixel Art Boxes & UI Utilities */
 .pixel-box {
-  background-color: #ffffff;
+  background-color: rgba(255, 253, 247, 0.96);
   border: 4px solid #4A3B32;
   box-shadow: 4px 4px 0px 0px #4A3B32;
   position: relative;
 }
 
 .pixel-box-pink {
-  background-color: #FFF0F5;
+  background-color: rgba(255, 240, 245, 0.96);
   border: 4px solid #4A3B32;
   box-shadow: 4px 4px 0px 0px #4A3B32;
 }
 
 .pixel-box-lavender {
-  background-color: #F3E5F5;
+  background-color: rgba(243, 233, 252, 0.96);
   border: 4px solid #4A3B32;
   box-shadow: 4px 4px 0px 0px #4A3B32;
 }
 
-.pixel-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Press Start 2P', cursive;
-  font-size: 0.75rem;
-  padding: 0.75rem 1.25rem;
+.retro-speech {
+  background-color: #FFFDF7;
   border: 3px solid #4A3B32;
   box-shadow: 3px 3px 0px 0px #4A3B32;
-  transition: all 0.1s ease;
-  user-select: none;
-  cursor: pointer;
+  color: #372F2F;
 }
 
-.pixel-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px 0px #4A3B32;
+/* Rich Warm Retro 16-Bit Pastel Room Wallpaper Texture */
+.cozy-wallpaper {
+  background-color: #F7DFD8;
+  background-image:
+    radial-gradient(rgba(194, 118, 138, 0.24) 2px, transparent 2px),
+    repeating-linear-gradient(
+      90deg,
+      rgba(244, 178, 198, 0.34) 0px,
+      rgba(244, 178, 198, 0.34) 28px,
+      rgba(255, 241, 224, 0.45) 28px,
+      rgba(255, 241, 224, 0.45) 56px
+    ),
+    radial-gradient(circle at 50% 45%, rgba(255, 249, 240, 0.45) 0%, rgba(212, 148, 165, 0.22) 100%);
+  background-size: 28px 28px, 56px 56px, 100% 100%;
 }
 
-.pixel-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px 0px #4A3B32;
-}
-
-/* CRT Scanline Effect (optional for video player modal) */
+/* Subtle CRT Scanline Effect (for Cassette Player screen) */
 .crt-overlay::before {
   content: " ";
   display: block;
   position: absolute;
-  top: 0; left: 0; bottom: 0; right: 0;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  inset: 0;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.015), rgba(0, 0, 255, 0.04));
   z-index: 10;
   background-size: 100% 3px, 6px 100%;
   pointer-events: none;

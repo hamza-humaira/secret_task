@@ -30,18 +30,26 @@ export default {
         'pixel': '4px 4px 0px 0px rgba(74, 59, 50, 1)',
         'pixel-sm': '2px 2px 0px 0px rgba(74, 59, 50, 1)',
         'pixel-lg': '6px 6px 0px 0px rgba(74, 59, 50, 1)',
-        'pixel-inner': 'inset 2px 2px 0px 0px rgba(255, 255, 255, 0.6), inset -2px -2px 0px 0px rgba(0, 0, 0, 0.15)',
       },
       animation: {
-        'bounce-slow': 'bounce 2s infinite',
-        'pulse-subtle': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'bounce-slow': 'bounce 2.2s infinite',
         'float': 'float 3s ease-in-out infinite',
+        'twinkle': 'twinkle 2.6s ease-in-out infinite',
+        'sway': 'sway 3.2s ease-in-out infinite',
       },
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-6px)' },
-        }
+        },
+        twinkle: {
+          '0%, 100%': { opacity: '0.4', transform: 'scale(0.85)' },
+          '50%': { opacity: '1', transform: 'scale(1.15)' },
+        },
+        sway: {
+          '0%, 100%': { transform: 'rotate(-4deg)' },
+          '50%': { transform: 'rotate(4deg)' },
+        },
       }
     },
   },

@@ -1,6 +1,8 @@
 import React from 'react';
 import { GameProvider, useGame } from './context/GameContext';
 import { AudioController } from './components/AudioController';
+import { CozyRetroRoomBg } from './components/CozyRetroRoomBg';
+import { RoamingCat } from './components/RoamingCat';
 import { SceneTransition } from './components/SceneTransition';
 import { WelcomeScene } from './scenes/01_WelcomeScene';
 import { BirthdayReveal } from './scenes/02_BirthdayReveal';
@@ -13,7 +15,17 @@ import { GalleryScene } from './scenes/08_GalleryScene';
 import { FinaleScene } from './scenes/09_FinaleScene';
 
 const MainGameRouter: React.FC = () => {
-  const { currentScene } = useGame();
+  const { currentScene, isPlayingReel } = useGame();
+
+  // Show the hovering/roaming pink cat in Gift Room and inside each gift,
+  // EXCEPT on the landing page, birthday reveal, cake cutting page, garden, or while playing a reel!
+  const showRoamingCat =
+    (currentScene === 'gift_room' ||
+      currentScene === 'letter' ||
+      currentScene === 'cinema' ||
+      currentScene === 'gallery' ||
+      currentScene === 'finale') &&
+    !isPlayingReel;
 
   const renderScene = () => {
     switch (currentScene) {
@@ -41,24 +53,26 @@ const MainGameRouter: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7] flex flex-col justify-between relative overflow-x-hidden">
-      {/* Background Music & Sound Controller */}
+    <>
+      {/* Background Chiptune Music Controller (auto-pauses when playing reels) */}
       <AudioController />
 
-      {/* Main Active Scene */}
-      <main className="flex-1 flex items-center justify-center">
-        <SceneTransition sceneKey={currentScene}>
-          {renderScene()}
-        </SceneTransition>
-      </main>
+      {/* Full-bleed Garden and Full-bleed Finale Video take over the entire viewport */}
+      {currentScene === 'bouquet' ? (
+        <BouquetScene />
+      ) : currentScene === 'finale' ? (
+        <FinaleScene />
+      ) : (
+        <CozyRetroRoomBg>
+          <SceneTransition sceneKey={currentScene}>
+            {renderScene()}
+          </SceneTransition>
+        </CozyRetroRoomBg>
+      )}
 
-      {/* Gentle Footer */}
-      <footer className="w-full py-4 text-center border-t-2 border-[#4A3B32]/10 bg-white/50">
-        <p className="font-retro text-base text-[#6D4C41]">
-          Made with all my heart 💖 by Humaira for Hamza • Happy Birthday!
-        </p>
-      </footer>
-    </div>
+      {/* Autonomous Pink Companion Cat (Humaira) in Gift Room & Gifts (hidden on welcome, cake & during reels) */}
+      {showRoamingCat && <RoamingCat />}
+    </>
   );
 };
 

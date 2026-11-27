@@ -11,11 +11,11 @@ export const SceneTransition: React.FC<SceneTransitionProps> = ({ children, scen
     <AnimatePresence mode="wait">
       <motion.div
         key={sceneKey}
-        initial={{ opacity: 0, y: 15, scale: 0.98 }}
+        initial={{ opacity: 0, y: 12, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: -15, scale: 0.98 }}
-        transition={{ duration: 0.35, ease: 'easeInOut' }}
-        className="w-full flex flex-col items-center justify-center min-h-screen px-4 py-8"
+        exit={{ opacity: 0, y: -12, scale: 0.985 }}
+        transition={{ duration: 0.28, ease: 'easeInOut' }}
+        className="w-full flex flex-col items-center justify-center"
       >
         {children}
       </motion.div>
