@@ -39,23 +39,26 @@ export const CakeScene: React.FC = () => {
   };
 
   useEffect(() => {
-    let interval: number;
-    if (isHoldingBlow && cakeState.isLit && !cakeState.isBlown) {
-      interval = window.setInterval(() => {
-        setBlowingProgress((prev) => {
-          if (prev >= 100) {
-            handleBlowOut();
-            setIsHoldingBlow(false);
-            return 0;
-          }
-          return prev + 10;
-        });
-      }, 95);
-    } else {
+    if (!isHoldingBlow || !cakeState.isLit || cakeState.isBlown) {
       setBlowingProgress(0);
+      return;
     }
-    return () => clearInterval(interval);
+
+    const interval = window.setInterval(() => {
+      setBlowingProgress((prev) => Math.min(100, prev + 8));
+    }, 80);
+
+    return () => window.clearInterval(interval);
   }, [isHoldingBlow, cakeState.isLit, cakeState.isBlown]);
+
+  // Trigger blow-out cleanly when progress reaches 100%
+  useEffect(() => {
+    if (blowingProgress >= 100 && cakeState.isLit && !cakeState.isBlown) {
+      setIsHoldingBlow(false);
+      setBlowingProgress(0);
+      handleBlowOut();
+    }
+  }, [blowingProgress, cakeState.isLit, cakeState.isBlown]);
 
   const catDialog = !cakeState.isLit
     ? `Light the candles first, ${boyfriendName}! 🕯️`
@@ -226,9 +229,13 @@ export const CakeScene: React.FC = () => {
         </svg>
       </div>
 
-      {/* Blowing Progress Bar */}
-      {isHoldingBlow && (
-        <div className="w-60 max-w-full my-1.5">
+      {/* Blowing Progress Bar — fixed reserved height so pressing HOLD TO BLOW never shifts the button! */}
+      {cakeState.isLit && !cakeState.isBlown && (
+        <div
+          className={`w-60 max-w-full my-1.5 transition-opacity duration-150 ${
+            isHoldingBlow ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
+        >
           <div className="w-full bg-white border-2 border-[#4A3B32] h-4 p-0.5 rounded">
             <div
               className="bg-pastel-rose h-full transition-all duration-75"
@@ -264,15 +271,18 @@ export const CakeScene: React.FC = () => {
               variant="secondary"
               className="touch-none select-none"
               onContextMenu={(e) => e.preventDefault()}
-              onMouseDown={() => setIsHoldingBlow(true)}
-              onMouseUp={() => setIsHoldingBlow(false)}
-              onMouseLeave={() => setIsHoldingBlow(false)}
-              onTouchStart={(e) => {
-                e.preventDefault();
+              onPointerDown={(e) => {
+                e.currentTarget.setPointerCapture(e.pointerId);
                 setIsHoldingBlow(true);
               }}
-              onTouchEnd={() => setIsHoldingBlow(false)}
-              onTouchCancel={() => setIsHoldingBlow(false)}
+              onPointerUp={(e) => {
+                if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                  e.currentTarget.releasePointerCapture(e.pointerId);
+                }
+                setIsHoldingBlow(false);
+              }}
+              onPointerCancel={() => setIsHoldingBlow(false)}
+              onLostPointerCapture={() => setIsHoldingBlow(false)}
             >
               <span className="flex items-center gap-2">
                 <Wind className="w-4 h-4 text-sky-500" />
